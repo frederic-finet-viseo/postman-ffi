@@ -1,0 +1,41 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/v2.1/purchases/download/:transactionId"
+  method: GET
+  headers:
+    - key: Accept
+      value: application/json
+    - key: X-Api-Key
+      value: <API Key>
+      description: "Added as a part of security scheme: apikey"
+  pathVariables:
+    - key: transactionId
+      value: string
+      description: The identifier of the purchase related transaction
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "fileAsBase64": "string",
+        "filename": "string"
+      }
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "fileAsBase64": {
+            "type": "string",
+            "description": "Le pdf en base64"
+          },
+          "filename": {
+            "type": "string",
+            "description": "Le nom du pdf"
+          }
+        }
+      }
+order: 1000

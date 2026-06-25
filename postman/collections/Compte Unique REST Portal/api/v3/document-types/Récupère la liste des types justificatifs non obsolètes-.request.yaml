@@ -1,0 +1,8 @@
+$kind: http-request
+name: Récupère la liste des types justificatifs non obsolètes.
+url: "{{baseUrl}}/api/v3/document-types"
+method: GET
+headers:
+  Accept: application/json
+examples: ./.resources/Récupère la liste des types justificatifs non obsolètes-.resources/examples
+order: 1000

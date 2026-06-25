@@ -1,0 +1,66 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/v2.1/purchases/:accountId"
+  method: GET
+  headers:
+    - key: Accept
+      value: application/json
+    - key: X-Api-Key
+      value: <API Key>
+      description: "Added as a part of security scheme: apikey"
+  pathVariables:
+    - key: accountId
+      value: string
+      description: The account ID
+response:
+  statusCode: 201
+  statusText: Created
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      [
+        {
+          "transactionId": "string",
+          "purchaserEmail": "string",
+          "accountLegalName": "string",
+          "creationDate": 1713447190000
+        },
+        {
+          "transactionId": "string",
+          "purchaserEmail": "string",
+          "accountLegalName": "string",
+          "creationDate": 1713447190000
+        }
+      ]
+    $type: |-
+      {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "transactionId": {
+              "type": "string",
+              "maxLength": 255,
+              "description": "The identifier of the purchase related transaction, return value of Mobepass \"validOrder\""
+            },
+            "purchaserEmail": {
+              "type": "string",
+              "maxLength": 255,
+              "description": "The email of the anonymous purchaser"
+            },
+            "accountLegalName": {
+              "type": "string",
+              "description": "The name of the unique account"
+            },
+            "creationDate": {
+              "type": "integer",
+              "example": 1713447190000,
+              "description": "The creation date of the purchase",
+              "format": "int64"
+            }
+          }
+        }
+      }
+order: 1000

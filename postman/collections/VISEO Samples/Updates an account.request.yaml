@@ -1,0 +1,22 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v2/accounts/:accountId"
+method: PATCH
+headers:
+  Content-Type: application/json
+  Accept: application/json
+  X-Gravitee-Api-Key: "{{X-Gravitee-Api-Key}}"
+pathVariables:
+  - key: accountId
+    value: baa04871-d215-4b10-8287-ae0bb8e2ccbc
+    description: The account ID
+body:
+  type: json
+  content: |-
+    {
+      "firstname": "test14",
+      "lastname": "Callback14"
+    }
+auth:
+  type: noauth
+examples: ./.resources/Updates an account.resources/examples
+order: 6000

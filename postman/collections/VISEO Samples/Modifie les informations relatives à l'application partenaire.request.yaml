@@ -1,0 +1,24 @@
+$kind: http-request
+name: Modifie les informations relatives à l'application partenaire à l'origine de la requête.
+url: "{{baseUrl}}/api/v1/partenaire-mobilite"
+method: PATCH
+headers:
+  Content-Type: application/json
+  Accept: application/json
+  X-Gravitee-Api-Key: "{{X-Gravitee-Api-Key}}"
+body:
+  type: json
+  content: |-
+    {
+      "nom": "string",
+      "etat": "ACTIF",
+      "accountEventsWebhookConfiguration": {
+        "methodeHttp": "POST",
+        "endpoint": "string",
+        "apiKey": "CleSecreteAVérifier"
+      }
+    }
+auth:
+  type: noauth
+examples: ./.resources/Modifie les informations relatives à l'application partenaire.resources/examples
+order: 2000

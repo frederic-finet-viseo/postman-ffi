@@ -1,0 +1,66 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/v2/accounts/:accountId/profile-picture"
+  method: GET
+  headers:
+    - key: Accept
+      value: application/octet-stream
+    - key: X-Api-Key
+      value: <API Key>
+      description: "Added as a part of security scheme: apikey"
+  pathVariables:
+    accountId: string
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    - key: Content-Type
+      value: application/octet-stream
+      $type: |-
+        {
+          "type": "object",
+          "properties": {
+            "value": {
+              "type": "string",
+              "example": "application/octet-stream"
+            }
+          }
+        }
+    - key: Content-Type
+      value: application/octet-stream
+      description: Le type de contenu renvoyé
+    - key: Content-Transfer-Encoding
+      value: BASE64
+      description: L'encodage utilisé, toujours BASE64
+      $type: |-
+        {
+          "type": "object",
+          "properties": {
+            "value": {
+              "type": "string",
+              "example": "BASE64"
+            }
+          }
+        }
+    - key: Content-Disposition
+      value: inline; filename="image.png"
+      description: Porte le nom (et extension) du fichier téléchargé
+      $type: |-
+        {
+          "type": "object",
+          "properties": {
+            "value": {
+              "type": "string",
+              "example": "inline; filename=\"image.png\""
+            }
+          }
+        }
+  body:
+    type: text
+    content: string
+    $type: |-
+      {
+        "type": "string",
+        "format": "binary"
+      }
+order: 1000

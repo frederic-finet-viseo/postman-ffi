@@ -1,0 +1,100 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v2.3/accounts?pageNumber=1&pageSize=10&sortedBy=EMAIL&sortOrder=ASCENDING&emailContainsFilter=string&emailExactFilter=string&lastnameContainsFilter=string&lastnameExactFilter=string&firstnameContainsFilter=string&firstnameExactFilter=string&birthDateExactFilter=2006-12-28"
+method: GET
+headers:
+  Accept: application/json
+queryParams:
+  - key: pageNumber
+    value: "1"
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "integer",
+            "default": 1,
+            "minimum": 1
+          }
+        }
+      }
+  - key: pageSize
+    value: "10"
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "integer",
+            "default": 10,
+            "minimum": 5,
+            "maximum": 50
+          }
+        }
+      }
+  - key: sortedBy
+    value: EMAIL
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string",
+            "default": "EMAIL",
+            "enum": [
+              "CREATION_DATE",
+              "EMAIL",
+              "LASTNAME",
+              "FIRSTNAME",
+              "CITY"
+            ]
+          }
+        }
+      }
+  - key: sortOrder
+    value: ASCENDING
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string",
+            "default": "ASCENDING",
+            "enum": [
+              "ASCENDING",
+              "DESCENDING"
+            ]
+          }
+        }
+      }
+  - key: emailContainsFilter
+    value: string
+    $type: string
+  - key: emailExactFilter
+    value: string
+    $type: string
+  - key: lastnameContainsFilter
+    value: string
+    $type: string
+  - key: lastnameExactFilter
+    value: string
+    $type: string
+  - key: firstnameContainsFilter
+    value: string
+    $type: string
+  - key: firstnameExactFilter
+    value: string
+    $type: string
+  - key: birthDateExactFilter
+    value: 2006-12-28
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string",
+            "format": "date"
+          }
+        }
+      }
+examples: ./.resources/Retrieves a page of accounts.resources/examples
+order: 4000

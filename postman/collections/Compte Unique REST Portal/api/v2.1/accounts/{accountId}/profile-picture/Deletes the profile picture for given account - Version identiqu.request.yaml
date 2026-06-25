@@ -1,0 +1,22 @@
+$kind: http-request
+name: Deletes the profile picture for given account - Version identique à la V2
+url: "{{baseUrl}}/api/v2.1/accounts/:accountId/profile-picture"
+method: DELETE
+pathVariables:
+  - key: accountId
+    value: string
+    description: The account Id.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+examples: ./.resources/Deletes the profile picture for given account - Version identiqu.resources/examples
+order: 3000

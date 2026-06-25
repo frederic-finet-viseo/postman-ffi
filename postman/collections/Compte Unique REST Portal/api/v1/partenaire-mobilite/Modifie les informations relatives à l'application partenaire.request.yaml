@@ -1,0 +1,63 @@
+$kind: http-request
+name: Modifie les informations relatives à l'application partenaire à l'origine de la requête.
+url: "{{baseUrl}}/api/v1/partenaire-mobilite"
+method: PATCH
+headers:
+  Content-Type: application/json
+  Accept: application/json
+body:
+  type: json
+  content: |-
+    {
+      "nom": "string",
+      "etat": "ACTIF",
+      "accountEventsWebhookConfiguration": {
+        "methodeHttp": "PATCH",
+        "endpoint": "string",
+        "apiKey": "string"
+      }
+    }
+  $type: |-
+    {
+      "type": "object",
+      "properties": {
+        "nom": {
+          "type": "string",
+          "description": "Nom du partenaire de mobilité"
+        },
+        "etat": {
+          "type": "string",
+          "enum": [
+            "ACTIF",
+            "INACTIF"
+          ],
+          "description": "L'état du partenaire de mobilité"
+        },
+        "accountEventsWebhookConfiguration": {
+          "type": "object",
+          "description": "La configuration du partenaire de mobilité permettant de le voir notifié des évènements de modifications intervenus sur des compte uniques.",
+          "properties": {
+            "methodeHttp": {
+              "type": "string",
+              "enum": [
+                "POST",
+                "PUT",
+                "PATCH",
+                "DELETE"
+              ],
+              "description": "La méthode HTTP de l'endpoint à contacter en cas d'occurence de l'évènement sélectionné."
+            },
+            "endpoint": {
+              "type": "string",
+              "description": "L'endpoint à contacter lors de la notification d'évènements."
+            },
+            "apiKey": {
+              "type": "string",
+              "description": "L'API Key à utiliser lors de la notification d'évènements pour le partenaire afin de s'authentifier auprès de ce dernier."
+            }
+          }
+        }
+      }
+    }
+examples: ./.resources/Modifie les informations relatives à l'application partenaire.resources/examples
+order: 2000

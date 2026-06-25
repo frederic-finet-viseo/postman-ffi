@@ -1,0 +1,104 @@
+$kind: http-example
+name: La liste de types de justificatifs est retournée.
+request:
+  url: "{{baseUrl}}/api/v3/document-types"
+  method: GET
+  headers:
+    - key: Accept
+      value: application/json
+    - key: X-Api-Key
+      value: <API Key>
+      description: "Added as a part of security scheme: apikey"
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      [
+        {
+          "code": 6870,
+          "label": {
+            "frenchTranslation": "string",
+            "englishTranslation": "string"
+          },
+          "validityCondition": "NONE",
+          "description": {
+            "frenchTranslation": "string",
+            "englishTranslation": "string"
+          },
+          "relatedFranceConnectServiceId": "string"
+        },
+        {
+          "code": 6892,
+          "label": {
+            "frenchTranslation": "string",
+            "englishTranslation": "string"
+          },
+          "validityCondition": "NONE",
+          "description": {
+            "frenchTranslation": "string",
+            "englishTranslation": "string"
+          },
+          "relatedFranceConnectServiceId": "string"
+        }
+      ]
+    $type: |-
+      {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "integer",
+              "description": "Le code unique du type de justificatif"
+            },
+            "label": {
+              "type": "object",
+              "properties": {
+                "frenchTranslation": {
+                  "type": "string",
+                  "description": "La traduction francaise de l'item"
+                },
+                "englishTranslation": {
+                  "type": "string",
+                  "description": "La traduction anglaise de l'item"
+                }
+              }
+            },
+            "description": {
+              "type": "object",
+              "properties": {
+                "frenchTranslation": {
+                  "type": "string",
+                  "description": "La traduction francaise de l'item"
+                },
+                "englishTranslation": {
+                  "type": "string",
+                  "description": "La traduction anglaise de l'item"
+                }
+              }
+            },
+            "relatedFranceConnectServiceId": {
+              "type": "string",
+              "description": "L'identifiant du service France Connect permettant d'adresser ce type de pièce"
+            },
+            "validityCondition": {
+              "type": "string",
+              "enum": [
+                "NONE",
+                "TIME_PERIOD"
+              ],
+              "description": "Les conditions de validité du document."
+            }
+          },
+          "required": [
+            "code",
+            "label",
+            "validityCondition"
+          ]
+        }
+      }
+order: 1000

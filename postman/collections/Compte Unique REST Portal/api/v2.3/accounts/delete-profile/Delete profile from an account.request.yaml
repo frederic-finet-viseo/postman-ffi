@@ -1,0 +1,30 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v2.3/accounts/delete-profile"
+method: PUT
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "accountPublicId": "string",
+      "profileCode": 3822
+    }
+  $type: |-
+    {
+      "type": "object",
+      "properties": {
+        "accountPublicId": {
+          "type": "string"
+        },
+        "profileCode": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "accountPublicId",
+        "profileCode"
+      ]
+    }
+examples: ./.resources/Delete profile from an account.resources/examples
+order: 1000

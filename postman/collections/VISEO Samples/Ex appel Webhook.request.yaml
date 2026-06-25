@@ -1,0 +1,15 @@
+$kind: http-request
+description: |-
+  C'était juste pour tester l'URL. Le body est sinon à mettre à jour avec le vrai contenu des Webhooks.
+  Le mieux reste de générer un vrai webhook  en effectuant une modif ou une création
+url: "{{webhookurl}}/services/apexrest/cu/webhook"
+method: POST
+body:
+  type: json
+  content: |-
+    {
+        "test": "hello"
+    }
+auth:
+  type: noauth
+order: 3000

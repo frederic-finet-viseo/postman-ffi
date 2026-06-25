@@ -1,0 +1,27 @@
+$kind: http-example
+name: Une erreur technique inattendue est survenue lors du traitement.
+request:
+  url: "{{baseUrl}}/api/v1/demande-simple"
+  method: POST
+  headers:
+    - key: Content-Type
+      value: application/json
+    - key: X-Api-Key
+      value: <API Key>
+      description: "Added as a part of security scheme: apikey"
+  body:
+    type: json
+    content: |-
+      {
+        "categorieDemandeId": "string",
+        "reseauTransportId": "string",
+        "senderEmail": "string",
+        "textualContent": "string"
+      }
+response:
+  statusCode: 500
+  statusText: Internal Server Error
+  body:
+    type: text
+    content: ""
+order: 3000

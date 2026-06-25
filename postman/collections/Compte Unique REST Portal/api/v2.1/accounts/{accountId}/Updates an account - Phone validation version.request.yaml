@@ -1,0 +1,140 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v2.1/accounts/:accountId"
+method: PATCH
+headers:
+  Content-Type: application/json
+  Accept: application/json
+pathVariables:
+  - key: accountId
+    value: string
+    description: The account ID
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+body:
+  type: json
+  content: |-
+    {
+      "firstname": "string",
+      "lastname": "string",
+      "email": "string",
+      "birthDate": "1997-12-07",
+      "homePhoneNumber": "string",
+      "mobilePhoneNumber": "string",
+      "addresses": [
+        {
+          "ligne1": "Monsieur Jean Dupont",
+          "ligne2": "Batiment 3, 2ème étage.",
+          "ligne3": "Code Interphone 2022",
+          "ligne4": "3 Rue des Moulins.",
+          "ligne5": "Boite postale 204",
+          "ligne6": "Strasbourg",
+          "ligne8": "string",
+          "ligne7": "France"
+        },
+        {
+          "ligne1": "Monsieur Jean Dupont",
+          "ligne2": "Batiment 3, 2ème étage.",
+          "ligne3": "Code Interphone 2022",
+          "ligne4": "3 Rue des Moulins.",
+          "ligne5": "Boite postale 204",
+          "ligne6": "Strasbourg",
+          "ligne8": "string",
+          "ligne7": "France"
+        }
+      ],
+      "peeredAccountId": "string",
+      "extraData": {}
+    }
+  $type: |-
+    {
+      "type": "object",
+      "properties": {
+        "firstname": {
+          "type": "string"
+        },
+        "lastname": {
+          "type": "string"
+        },
+        "email": {
+          "type": "string"
+        },
+        "birthDate": {
+          "type": "string",
+          "format": "date"
+        },
+        "homePhoneNumber": {
+          "type": "string"
+        },
+        "mobilePhoneNumber": {
+          "type": "string"
+        },
+        "addresses": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "ligne1": {
+                "type": "string",
+                "example": "Monsieur Jean Dupont",
+                "description": "Identification de la personne."
+              },
+              "ligne2": {
+                "type": "string",
+                "example": "Batiment 3, 2ème étage.",
+                "description": "Complément d'identification de la personne ou informations complémentaires."
+              },
+              "ligne3": {
+                "type": "string",
+                "example": "Code Interphone 2022",
+                "description": "Informations complémentaires relatives à l'emplacement de l'accès au bâtiment depuis l'extérieur."
+              },
+              "ligne4": {
+                "type": "string",
+                "example": "3 Rue des Moulins.",
+                "description": "Numéro, type et nom de la voie."
+              },
+              "ligne5": {
+                "type": "string",
+                "example": "Boite postale 204",
+                "description": "Lieu-dit ou service particulier de distribution."
+              },
+              "ligne6": {
+                "type": "string",
+                "example": "Strasbourg",
+                "description": "Nom de la ville."
+              },
+              "ligne8": {
+                "type": "string",
+                "example": 67000,
+                "description": "Code postal."
+              },
+              "ligne7": {
+                "type": "string",
+                "example": "France",
+                "description": "Nom du pays"
+              }
+            }
+          }
+        },
+        "peeredAccountId": {
+          "type": "string",
+          "description": "An optional field where the partner creating the account can store its corresponding account Id."
+        },
+        "extraData": {
+          "type": "object",
+          "description": "A schemaless object that contains data only accessible by the currently authenticated partner"
+        }
+      }
+    }
+examples: ./.resources/Updates an account - Phone validation version.resources/examples
+order: 4000

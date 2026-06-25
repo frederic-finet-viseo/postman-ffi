@@ -1,0 +1,357 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/v2.1/accounts"
+  method: POST
+  headers:
+    - key: Content-Type
+      value: application/json
+    - key: Accept
+      value: application/json
+    - key: X-Api-Key
+      value: <API Key>
+      description: "Added as a part of security scheme: apikey"
+  body:
+    type: json
+    content: |-
+      {
+        "firstname": "string",
+        "lastname": "string",
+        "birthDate": "1958-06-20",
+        "email": "string",
+        "homePhoneNumber": "string",
+        "mobilePhoneNumber": "string",
+        "addresses": [
+          {
+            "ligne1": "Monsieur Jean Dupont",
+            "ligne2": "Batiment 3, 2ème étage.",
+            "ligne3": "Code Interphone 2022",
+            "ligne4": "3 Rue des Moulins.",
+            "ligne5": "Boite postale 204",
+            "ligne6": "Strasbourg",
+            "ligne8": "string",
+            "ligne7": "France"
+          },
+          {
+            "ligne1": "Monsieur Jean Dupont",
+            "ligne2": "Batiment 3, 2ème étage.",
+            "ligne3": "Code Interphone 2022",
+            "ligne4": "3 Rue des Moulins.",
+            "ligne5": "Boite postale 204",
+            "ligne6": "Strasbourg",
+            "ligne8": "string",
+            "ligne7": "France"
+          }
+        ],
+        "enableUserCreation": false,
+        "peeredAccountId": "string",
+        "extraData": {}
+      }
+response:
+  statusCode: 201
+  statusText: Created
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "id": "string",
+        "title": "MR",
+        "version": 1048,
+        "status": "DIGITAL",
+        "firstname": "string",
+        "lastname": "string",
+        "email": "string",
+        "birthDate": "1995-04-07",
+        "homePhoneNumber": "string",
+        "mobilePhoneNumber": "string",
+        "isVerified": true,
+        "isFranceConnection": true,
+        "hasProfilePicture": true,
+        "peeredAccountId": "string",
+        "extraData": {},
+        "addresses": [
+          {
+            "ligne1": "Monsieur Jean Dupont",
+            "ligne2": "Batiment 3, 2ème étage.",
+            "ligne3": "Code Interphone 2022",
+            "ligne4": "3 Rue des Moulins.",
+            "ligne5": "Boite postale 204",
+            "ligne6": "Strasbourg",
+            "ligne8": "string",
+            "ligne7": "France"
+          },
+          {
+            "ligne1": "Monsieur Jean Dupont",
+            "ligne2": "Batiment 3, 2ème étage.",
+            "ligne3": "Code Interphone 2022",
+            "ligne4": "3 Rue des Moulins.",
+            "ligne5": "Boite postale 204",
+            "ligne6": "Strasbourg",
+            "ligne8": "string",
+            "ligne7": "France"
+          }
+        ],
+        "profiles": [
+          {
+            "profileLabel": {
+              "frenchTranslation": "string",
+              "englishTranslation": "string"
+            },
+            "profileCode": 9150,
+            "profileType": "SIMPLE",
+            "demandStatus": "MANUFACTURING_CARD",
+            "validityStartingDate": "1984-02-10",
+            "validityEndingDate": "1987-10-09"
+          },
+          {
+            "profileLabel": {
+              "frenchTranslation": "string",
+              "englishTranslation": "string"
+            },
+            "profileCode": 8713,
+            "profileType": "COMPLEXE",
+            "demandStatus": "MANUFACTURING_CARD",
+            "validityStartingDate": "1948-02-23",
+            "validityEndingDate": "1960-08-15"
+          }
+        ],
+        "documentsBindings": [
+          {
+            "documentTypeCode": 2063,
+            "status": "PENDING_FOR_VALIDATION",
+            "filename": "string",
+            "validityStartingDate": "1951-10-02",
+            "validityEndingDate": "1974-07-15",
+            "isValid": true
+          },
+          {
+            "documentTypeCode": 781,
+            "status": "VALIDATED",
+            "filename": "string",
+            "validityStartingDate": "1991-05-18",
+            "validityEndingDate": "1966-08-22",
+            "isValid": false
+          }
+        ],
+        "creationDate": "2001-02-17T15:48:25.800Z",
+        "modificationDate": "1953-01-24T09:45:46.665Z"
+      }
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string",
+            "enum": [
+              "MR",
+              "MME"
+            ]
+          },
+          "version": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "The account version, each account mutation increments its version"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "NON_DIGITAL",
+              "PENDING_FOR_DIGITALIZING",
+              "DIGITAL"
+            ]
+          },
+          "firstname": {
+            "type": "string"
+          },
+          "lastname": {
+            "type": "string"
+          },
+          "email": {
+            "type": "string"
+          },
+          "birthDate": {
+            "type": "string",
+            "format": "date"
+          },
+          "homePhoneNumber": {
+            "type": "string"
+          },
+          "mobilePhoneNumber": {
+            "type": "string"
+          },
+          "isVerified": {
+            "type": "boolean",
+            "description": "Whether or not the account has been verified"
+          },
+          "isFranceConnection": {
+            "type": "boolean",
+            "description": "Whether or not the account is linked to a FranceConnect account"
+          },
+          "hasProfilePicture": {
+            "type": "boolean",
+            "description": "Whether or not a profile picture exists for this account"
+          },
+          "peeredAccountId": {
+            "type": "string",
+            "description": "An optional field where the partner my have storeed its corresponding account Id."
+          },
+          "extraData": {
+            "type": "object",
+            "description": "An object that holds data which is only visible to the currently authenticated partner"
+          },
+          "addresses": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "ligne1": {
+                  "type": "string",
+                  "example": "Monsieur Jean Dupont",
+                  "description": "Identification de la personne."
+                },
+                "ligne2": {
+                  "type": "string",
+                  "example": "Batiment 3, 2ème étage.",
+                  "description": "Complément d'identification de la personne ou informations complémentaires."
+                },
+                "ligne3": {
+                  "type": "string",
+                  "example": "Code Interphone 2022",
+                  "description": "Informations complémentaires relatives à l'emplacement de l'accès au bâtiment depuis l'extérieur."
+                },
+                "ligne4": {
+                  "type": "string",
+                  "example": "3 Rue des Moulins.",
+                  "description": "Numéro, type et nom de la voie."
+                },
+                "ligne5": {
+                  "type": "string",
+                  "example": "Boite postale 204",
+                  "description": "Lieu-dit ou service particulier de distribution."
+                },
+                "ligne6": {
+                  "type": "string",
+                  "example": "Strasbourg",
+                  "description": "Nom de la ville."
+                },
+                "ligne8": {
+                  "type": "string",
+                  "example": 67000,
+                  "description": "Code postal."
+                },
+                "ligne7": {
+                  "type": "string",
+                  "example": "France",
+                  "description": "Nom du pays"
+                }
+              }
+            }
+          },
+          "profiles": {
+            "type": "array",
+            "description": "The list of currently profiles for the account",
+            "items": {
+              "type": "object",
+              "properties": {
+                "profileLabel": {
+                  "type": "object",
+                  "properties": {
+                    "frenchTranslation": {
+                      "type": "string",
+                      "description": "La traduction francaise de l'item"
+                    },
+                    "englishTranslation": {
+                      "type": "string",
+                      "description": "La traduction anglaise de l'item"
+                    }
+                  }
+                },
+                "profileCode": {
+                  "type": "integer",
+                  "description": "The corresponding profile code in the referential"
+                },
+                "profileType": {
+                  "type": "string",
+                  "enum": [
+                    "SIMPLE",
+                    "COMPLEXE",
+                    "COMPLEXE_ABT",
+                    "IMPLICITE"
+                  ]
+                },
+                "demandStatus": {
+                  "type": "string",
+                  "enum": [
+                    "PENDING_FOR_VALIDATION",
+                    "REFUSED",
+                    "VALIDATED",
+                    "MANUFACTURING_CARD",
+                    "CLOSED"
+                  ]
+                },
+                "validityStartingDate": {
+                  "type": "string",
+                  "description": "The date at which the profile acquired this profile",
+                  "format": "date"
+                },
+                "validityEndingDate": {
+                  "type": "string",
+                  "description": "The date at which the profile binding will expire at 00:00AM",
+                  "format": "date"
+                }
+              }
+            }
+          },
+          "documentsBindings": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "documentTypeCode": {
+                  "type": "integer",
+                  "description": "The corresponding document type code in the supporting document types referential"
+                },
+                "status": {
+                  "type": "string",
+                  "enum": [
+                    "PENDING_FOR_VALIDATION",
+                    "REFUSED",
+                    "VALIDATED"
+                  ]
+                },
+                "filename": {
+                  "type": "string",
+                  "description": "The name of the document file"
+                },
+                "validityStartingDate": {
+                  "type": "string",
+                  "description": "The date at which the profile acquired this profile",
+                  "format": "date"
+                },
+                "validityEndingDate": {
+                  "type": "string",
+                  "description": "The date at which the profile binding will expire at 00:00AM",
+                  "format": "date"
+                },
+                "isValid": {
+                  "type": "boolean",
+                  "description": "Whether or not the profile is currently valid"
+                }
+              }
+            }
+          },
+          "creationDate": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "modificationDate": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      }
+order: 1000

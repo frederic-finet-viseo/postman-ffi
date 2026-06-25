@@ -1,0 +1,32 @@
+$kind: http-example
+name: Les informations relatives à l'application partenaire à l'origine de la requête sont retournées.
+request:
+  url: "{{baseUrl}}/api/v1/partenaire-mobilite"
+  method: GET
+  headers:
+    - key: Accept
+      value: application/json
+    - key: X-Api-Key
+      value: <API Key>
+      description: "Added as a part of security scheme: apikey"
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "id": "string",
+        "nom": "string",
+        "etat": "INACTIF",
+        "dateCreation": "1967-04-05T04:48:25.332Z",
+        "dateModification": "1999-09-15T19:42:50.214Z",
+        "accountEventsWebhookConfiguration": {
+          "methodeHttp": "PUT",
+          "endpoint": "string",
+          "apiKey": "string"
+        }
+      }
+order: 1000

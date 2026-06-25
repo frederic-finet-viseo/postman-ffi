@@ -1,0 +1,53 @@
+$kind: http-example
+name: La demande simple a été créée avec succès.
+request:
+  url: "{{baseUrl}}/api/v1/demande-simple"
+  method: POST
+  headers:
+    - key: Content-Type
+      value: application/json
+    - key: Accept
+      value: application/json
+    - key: X-Api-Key
+      value: <API Key>
+      description: "Added as a part of security scheme: apikey"
+  body:
+    type: json
+    content: |-
+      {
+        "categorieDemandeId": "string",
+        "reseauTransportId": "string",
+        "senderEmail": "string",
+        "textualContent": "string"
+      }
+response:
+  statusCode: 201
+  statusText: Created
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "id": "string",
+        "status": "TRANSFEREE"
+      }
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "L'identifiant technique de la demande simple."
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "EN_ATTENTE_ENVOI",
+              "TRANSFEREE",
+              "EN_ERREUR"
+            ]
+          }
+        }
+      }
+order: 1000

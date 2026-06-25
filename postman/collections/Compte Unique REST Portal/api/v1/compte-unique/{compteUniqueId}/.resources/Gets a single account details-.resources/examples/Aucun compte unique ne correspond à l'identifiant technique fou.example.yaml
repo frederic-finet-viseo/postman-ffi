@@ -1,0 +1,20 @@
+$kind: http-example
+name: Aucun compte unique ne correspond à l'identifiant technique fourni.
+request:
+  url: "{{baseUrl}}/api/v1/compte-unique/:compteUniqueId"
+  method: GET
+  headers:
+    - key: X-Api-Key
+      value: <API Key>
+      description: "Added as a part of security scheme: apikey"
+  pathVariables:
+    - key: compteUniqueId
+      value: string
+      description: L'identifiant technique du compte unique à récupérer.
+response:
+  statusCode: 404
+  statusText: Not Found
+  body:
+    type: text
+    content: ""
+order: 2000

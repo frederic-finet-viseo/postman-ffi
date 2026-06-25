@@ -1,0 +1,176 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/v3/complex-demands/profiles"
+  method: POST
+  headers:
+    - key: Content-Type
+      value: application/json
+    - key: Accept
+      value: application/json
+    - key: X-Api-Key
+      value: <API Key>
+      description: "Added as a part of security scheme: apikey"
+  body:
+    type: json
+    content: |-
+      {
+        "profileCode": 12,
+        "accountId": "f592ca83-a82c-4565-a440-c5dda2687aa2",
+        "providedDocumentFiles": [
+          {
+            "documentTypeCode": 8395,
+            "file": {
+              "filename": "string",
+              "contentAsBase64": "string"
+            }
+          },
+          {
+            "documentTypeCode": 5614,
+            "file": {
+              "filename": "string",
+              "contentAsBase64": "string"
+            }
+          }
+        ],
+        "manuallyValidatedDocuments": [
+          {
+            "documentTypeCode": 2805,
+            "startingValidationDate": "1968-08-27",
+            "endingValidationDate": "2016-12-26"
+          },
+          {
+            "documentTypeCode": 2893,
+            "startingValidationDate": "1993-03-27",
+            "endingValidationDate": "1962-08-19"
+          }
+        ],
+        "existingAccountDocuments": [
+          {
+            "documentTypeCode": 3022
+          },
+          {
+            "documentTypeCode": 8863
+          }
+        ],
+        "validityEndingDate": "2010-12-25",
+        "validityStartingDate": "1947-04-29"
+      }
+response:
+  statusCode: 201
+  statusText: Created
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "code": "TICKET-20230102-001",
+        "accountId": "f592ca83-a82c-4565-a440-c5dda2687aa2",
+        "status": "REFUSED",
+        "relatedDocuments": [
+          {
+            "documentTypeCode": 7535,
+            "status": "PENDING_FOR_VALIDATION",
+            "filename": "string",
+            "validityStartingDate": "1974-11-24",
+            "validityEndingDate": "1991-12-16",
+            "isValid": false
+          },
+          {
+            "documentTypeCode": 8685,
+            "status": "REFUSED",
+            "filename": "string",
+            "validityStartingDate": "1988-10-30",
+            "validityEndingDate": "1977-06-13",
+            "isValid": true
+          }
+        ],
+        "creationDate": "1982-01-29T15:06:15.343Z",
+        "closingDate": "1968-11-14T13:02:36.487Z",
+        "requestedProfileCode": 12
+      }
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string",
+            "example": "TICKET-20230102-001",
+            "description": "The demand functionnal code, follow the TICKET-YYYYMMDD-XXXX pattern"
+          },
+          "accountId": {
+            "type": "string",
+            "example": "f592ca83-a82c-4565-a440-c5dda2687aa2",
+            "description": "The account ID for which the transport card demand was created"
+          },
+          "requestedProfileCode": {
+            "type": "integer",
+            "example": 12,
+            "description": "The request profile code"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "PENDING_FOR_VALIDATION",
+              "REFUSED",
+              "VALIDATED"
+            ]
+          },
+          "relatedDocuments": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "documentTypeCode": {
+                  "type": "integer",
+                  "description": "The corresponding document type code in the supporting document types referential"
+                },
+                "status": {
+                  "type": "string",
+                  "enum": [
+                    "PENDING_FOR_VALIDATION",
+                    "REFUSED",
+                    "VALIDATED"
+                  ]
+                },
+                "filename": {
+                  "type": "string",
+                  "description": "The name of the document file"
+                },
+                "validityStartingDate": {
+                  "type": "string",
+                  "description": "The date at which the profile acquired this profile",
+                  "format": "date"
+                },
+                "validityEndingDate": {
+                  "type": "string",
+                  "description": "The date at which the profile binding will expire at 00:00AM",
+                  "format": "date"
+                },
+                "isValid": {
+                  "type": "boolean",
+                  "description": "Whether or not the profile is currently valid"
+                }
+              }
+            }
+          },
+          "creationDate": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "closingDate": {
+            "type": "string",
+            "description": "The date at which the demand was closed",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "code",
+          "accountId",
+          "status",
+          "relatedDocuments",
+          "creationDate",
+          "closingDate"
+        ]
+      }
+order: 1000

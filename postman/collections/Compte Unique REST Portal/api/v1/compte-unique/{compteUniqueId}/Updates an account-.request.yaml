@@ -1,0 +1,162 @@
+$kind: http-request
+name: Updates an account.
+url: "{{baseUrl}}/api/v1/compte-unique/:compteUniqueId"
+method: PATCH
+headers:
+  Content-Type: application/json
+pathVariables:
+  - key: compteUniqueId
+    value: string
+    description: L'identifiant technique du compte unique à récupérer.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+body:
+  type: json
+  content: |-
+    {
+      "type": "ENTREPRISE",
+      "civilite": "MR",
+      "nom": "Dupont",
+      "prenom": "Jean",
+      "email": "string",
+      "dateNaissance": "2000-04-16",
+      "telephoneFixe": "+458306692",
+      "telephoneMobile": "+85331067536",
+      "adresses": [
+        {
+          "ligne1": "Monsieur Jean Dupont",
+          "ligne2": "Batiment 3, 2ème étage.",
+          "ligne3": "Code Interphone 2022",
+          "ligne4": "3 Rue des Moulins.",
+          "ligne5": "Boite postale 204",
+          "ligne6": "Strasbourg",
+          "ligne8": "string",
+          "ligne7": "France"
+        },
+        {
+          "ligne1": "Monsieur Jean Dupont",
+          "ligne2": "Batiment 3, 2ème étage.",
+          "ligne3": "Code Interphone 2022",
+          "ligne4": "3 Rue des Moulins.",
+          "ligne5": "Boite postale 204",
+          "ligne6": "Strasbourg",
+          "ligne8": "string",
+          "ligne7": "France"
+        }
+      ]
+    }
+  $type: |-
+    {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": [
+            "PRIVE",
+            "ENTREPRISE"
+          ],
+          "description": "Le type du compte unique."
+        },
+        "civilite": {
+          "type": "string",
+          "enum": [
+            "MME",
+            "MR",
+            "NON_DEFINI"
+          ],
+          "description": "La civilite du détenteur du compte unique."
+        },
+        "nom": {
+          "type": "string",
+          "example": "Dupont",
+          "description": "Le nom du compte unique mis à jour."
+        },
+        "prenom": {
+          "type": "string",
+          "example": "Jean",
+          "description": "Le prénom du compte unique mis à jour."
+        },
+        "email": {
+          "type": "string",
+          "description": "L'email du compte unique mmis à jour"
+        },
+        "dateNaissance": {
+          "type": "string",
+          "description": "La date de naissance du compte unique mise à jour.",
+          "format": "date"
+        },
+        "telephoneFixe": {
+          "type": "string",
+          "pattern": "^\\+[1-9]\\d{1,14}$",
+          "example": 33694561785,
+          "description": "Le numéro de téléphone fixe du compte unique mis à jour."
+        },
+        "telephoneMobile": {
+          "type": "string",
+          "pattern": "^\\+[1-9]\\d{1,14}$",
+          "example": 33694561785,
+          "description": "Le numéro de téléphone mobile du compte unique mis à jour."
+        },
+        "adresses": {
+          "type": "array",
+          "description": "La liste des adresses du compte unique mise à jour.",
+          "items": {
+            "type": "object",
+            "properties": {
+              "ligne1": {
+                "type": "string",
+                "example": "Monsieur Jean Dupont",
+                "description": "Identification de la personne."
+              },
+              "ligne2": {
+                "type": "string",
+                "example": "Batiment 3, 2ème étage.",
+                "description": "Complément d'identification de la personne ou informations complémentaires."
+              },
+              "ligne3": {
+                "type": "string",
+                "example": "Code Interphone 2022",
+                "description": "Informations complémentaires relatives à l'emplacement de l'accès au bâtiment depuis l'extérieur."
+              },
+              "ligne4": {
+                "type": "string",
+                "example": "3 Rue des Moulins.",
+                "description": "Numéro, type et nom de la voie."
+              },
+              "ligne5": {
+                "type": "string",
+                "example": "Boite postale 204",
+                "description": "Lieu-dit ou service particulier de distribution."
+              },
+              "ligne6": {
+                "type": "string",
+                "example": "Strasbourg",
+                "description": "Nom de la ville."
+              },
+              "ligne8": {
+                "type": "string",
+                "example": 67000,
+                "description": "Code postal."
+              },
+              "ligne7": {
+                "type": "string",
+                "example": "France",
+                "description": "Nom du pays"
+              }
+            }
+          }
+        }
+      }
+    }
+examples: ./.resources/Updates an account-.resources/examples
+order: 3000

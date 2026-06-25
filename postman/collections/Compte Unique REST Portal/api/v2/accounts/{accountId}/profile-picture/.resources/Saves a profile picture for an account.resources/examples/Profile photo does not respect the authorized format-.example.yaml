@@ -1,0 +1,30 @@
+$kind: http-example
+name: Profile photo does not respect the authorized format.
+request:
+  url: "{{baseUrl}}/api/v2/accounts/:accountId/profile-picture"
+  method: POST
+  headers:
+    - key: Content-Type
+      value: multipart/form-data
+    - key: X-Api-Key
+      value: <API Key>
+      description: "Added as a part of security scheme: apikey"
+  pathVariables:
+    - key: accountId
+      value: string
+      description: The account Id.
+  body:
+    type: formdata
+    content:
+      - type: file
+        key: documentContent
+        src: []
+        contentType: image/*
+        description: The profile picture file
+response:
+  statusCode: 400
+  statusText: Bad Request
+  body:
+    type: text
+    content: ""
+order: 2000

@@ -1,0 +1,23 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v2.1/accounts/:accountId"
+method: GET
+headers:
+  Accept: application/json
+pathVariables:
+  - key: accountId
+    value: string
+    description: The account public ID
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+examples: ./.resources/Retrieves a single account details - Version identique à la V2.resources/examples
+order: 3000

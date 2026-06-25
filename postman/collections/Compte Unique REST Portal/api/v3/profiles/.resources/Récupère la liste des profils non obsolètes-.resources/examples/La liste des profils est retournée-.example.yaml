@@ -1,0 +1,215 @@
+$kind: http-example
+name: La liste des profils est retournée.
+request:
+  url: "{{baseUrl}}/api/v3/profiles"
+  method: GET
+  headers:
+    - key: Accept
+      value: application/json
+    - key: X-Api-Key
+      value: <API Key>
+      description: "Added as a part of security scheme: apikey"
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      [
+        {
+          "code": 3864.3442749133496,
+          "label": {
+            "frenchTranslation": "string",
+            "englishTranslation": "string"
+          },
+          "description": {
+            "frenchTranslation": "string",
+            "englishTranslation": "string"
+          },
+          "type": "SIMPLE",
+          "attributionCondition": "TIME_PERIOD",
+          "associatedReseauTransportCollection": [
+            {
+              "code": "string",
+              "rmrId": "string",
+              "contractPricingProvider": 2411.157738743428
+            },
+            {
+              "code": "string",
+              "rmrId": "string",
+              "contractPricingProvider": 5179.411209242942
+            }
+          ],
+          "associatedTypeJustificatifCollection": [
+            "string",
+            "string"
+          ],
+          "renewableDaysDuration": 8634,
+          "expirationEmailDaysDuration": 3815,
+          "ageRequirements": {
+            "inclusiveUpperBoundValue": 25,
+            "inclusiveLowerBoundValue": 18
+          },
+          "creationDate": "1981-01-19T14:17:32.931Z",
+          "modificationDate": "2008-05-28T11:26:05.441Z"
+        },
+        {
+          "code": 1660.6374247108479,
+          "label": {
+            "frenchTranslation": "string",
+            "englishTranslation": "string"
+          },
+          "description": {
+            "frenchTranslation": "string",
+            "englishTranslation": "string"
+          },
+          "type": "COMPLEXE",
+          "attributionCondition": "RENEWABLE_TIME_PERIOD",
+          "associatedReseauTransportCollection": [
+            {
+              "code": "string",
+              "rmrId": "string",
+              "contractPricingProvider": 2476.8654419835866
+            },
+            {
+              "code": "string",
+              "rmrId": "string",
+              "contractPricingProvider": 3110.6931746618307
+            }
+          ],
+          "associatedTypeJustificatifCollection": [
+            "string",
+            "string"
+          ],
+          "renewableDaysDuration": 6892,
+          "expirationEmailDaysDuration": 5628,
+          "ageRequirements": {
+            "inclusiveUpperBoundValue": 25,
+            "inclusiveLowerBoundValue": 18
+          },
+          "creationDate": "2001-09-18T08:17:00.178Z",
+          "modificationDate": "1983-08-29T11:47:15.254Z"
+        }
+      ]
+    $type: |-
+      {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "number",
+              "description": "The unique profile code."
+            },
+            "label": {
+              "type": "object",
+              "properties": {
+                "frenchTranslation": {
+                  "type": "string",
+                  "description": "La traduction francaise de l'item"
+                },
+                "englishTranslation": {
+                  "type": "string",
+                  "description": "La traduction anglaise de l'item"
+                }
+              }
+            },
+            "description": {
+              "type": "object",
+              "properties": {
+                "frenchTranslation": {
+                  "type": "string",
+                  "description": "La traduction francaise de l'item"
+                },
+                "englishTranslation": {
+                  "type": "string",
+                  "description": "La traduction anglaise de l'item"
+                }
+              }
+            },
+            "type": {
+              "type": "string",
+              "enum": [
+                "SIMPLE",
+                "COMPLEXE",
+                "COMPLEXE_ABT",
+                "IMPLICITE"
+              ],
+              "description": "Le type de profil"
+            },
+            "attributionCondition": {
+              "type": "string",
+              "enum": [
+                "PROOF",
+                "TIME_PERIOD",
+                "RENEWABLE_TIME_PERIOD",
+                "UNCONDITIONED"
+              ],
+              "description": "La condition d'attribution du profil"
+            },
+            "associatedReseauTransportCollection": {
+              "type": "array",
+              "description": "La liste les identifiants techniques de réseaux de transports associés au profil.",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "code": {
+                    "type": "string",
+                    "description": "The transport network unique code"
+                  },
+                  "rmrId": {
+                    "type": "string",
+                    "description": "The transport network rmrId."
+                  },
+                  "contractPricingProvider": {
+                    "type": "number",
+                    "description": "The transport network contract pricing provider"
+                  }
+                }
+              }
+            },
+            "associatedTypeJustificatifCollection": {
+              "type": "array",
+              "description": "La liste des identifiants techniques de types de justificatifs associés au profil.",
+              "items": {
+                "type": "string"
+              }
+            },
+            "renewableDaysDuration": {
+              "type": "integer",
+              "description": "La durée de renouvellement pour les profiles RENEWABLE_TIME_PERIOD (en jours)."
+            },
+            "expirationEmailDaysDuration": {
+              "type": "integer",
+              "description": "La durée avant expiration des profils pour envoyer le mail d'expiration (en jours)."
+            },
+            "ageRequirements": {
+              "type": "object",
+              "description": "Age requirements for implicit profile.",
+              "properties": {
+                "inclusiveUpperBoundValue": {
+                  "type": "number",
+                  "example": 25
+                },
+                "inclusiveLowerBoundValue": {
+                  "type": "number",
+                  "example": 18
+                }
+              }
+            },
+            "creationDate": {
+              "type": "string",
+              "description": "La date de création du profil",
+              "format": "date-time"
+            },
+            "modificationDate": {
+              "type": "string",
+              "description": "La date de modification du profil",
+              "format": "date-time"
+            }
+          }
+        }
+      }
+order: 1000

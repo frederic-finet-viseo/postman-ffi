@@ -1,0 +1,39 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v2/accounts?pageNumber=1&pageSize=10&firstnameContainsFilter=Fred"
+method: GET
+headers:
+  Accept: application/json
+  X-Gravitee-Api-Key: "{{X-Gravitee-Api-Key}}"
+queryParams:
+  - key: pageNumber
+    value: "1"
+  - key: pageSize
+    value: "10"
+  - key: sortedBy
+    value: EMAIL
+    disabled: true
+  - key: sortOrder
+    value: ASCENDING
+    disabled: true
+  - key: emailContainsFilter
+    value: string
+    disabled: true
+  - key: emailExactFilter
+    value: string
+    disabled: true
+  - key: lastnameContainsFilter
+    value: string
+    disabled: true
+  - key: lastnameExactFilter
+    value: string
+    disabled: true
+  - key: firstnameContainsFilter
+    value: Fred
+  - key: firstnameExactFilter
+    value: string
+    disabled: true
+  - key: birthDateExactFilter
+    value: 2006-12-28
+    disabled: true
+examples: ./.resources/Retrieves a page of accounts.resources/examples
+order: 1000

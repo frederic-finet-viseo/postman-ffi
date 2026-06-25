@@ -1,0 +1,162 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/v3/complex-demands/transport-cards"
+  method: POST
+  headers:
+    - key: Content-Type
+      value: application/json
+    - key: Accept
+      value: application/json
+    - key: X-Api-Key
+      value: <API Key>
+      description: "Added as a part of security scheme: apikey"
+  body:
+    type: json
+    content: |-
+      {
+        "accountId": "f2f3bf75-3449-4009-b96c-6a505bb2eea4",
+        "transportNetworkContractPricingProvider": 44,
+        "identityProofDocument": {
+          "filename": "string",
+          "contentAsBase64": "string"
+        }
+      }
+response:
+  statusCode: 201
+  statusText: Created
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "code": "TICKET-20230102-001",
+        "accountId": "f592ca83-a82c-4565-a440-c5dda2687aa2",
+        "transportNetworkCode": [
+          3161,
+          6775
+        ],
+        "status": "REFUSED",
+        "relatedDocuments": [
+          {
+            "documentTypeCode": 3632,
+            "status": "PENDING_FOR_VALIDATION",
+            "filename": "string",
+            "validityStartingDate": "1951-06-25",
+            "validityEndingDate": "1977-04-28",
+            "isValid": false
+          },
+          {
+            "documentTypeCode": 2410,
+            "status": "REFUSED",
+            "filename": "string",
+            "validityStartingDate": "1966-06-03",
+            "validityEndingDate": "1950-04-15",
+            "isValid": false
+          }
+        ],
+        "creationDate": "2006-01-11T18:10:47.048Z",
+        "closingDate": "1983-01-25T08:12:23.136Z",
+        "accountNames": "string",
+        "accountEmail": "string",
+        "closingMessage": "string"
+      }
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "transportNetworkCode": {
+            "type": "array",
+            "items": {
+              "type": "integer"
+            }
+          },
+          "code": {
+            "type": "string",
+            "example": "TICKET-20230102-001",
+            "description": "The demand functionnal code, follow the TICKET-YYYYMMDD-XXXX pattern"
+          },
+          "accountId": {
+            "type": "string",
+            "example": "f592ca83-a82c-4565-a440-c5dda2687aa2",
+            "description": "The account ID for which the transport card demand was created"
+          },
+          "accountNames": {
+            "type": "string",
+            "description": "The account name for which the transport card demand was created"
+          },
+          "accountEmail": {
+            "type": "string",
+            "description": "The account email for which the transport card demand was created"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "PENDING_FOR_VALIDATION",
+              "REFUSED",
+              "VALIDATED"
+            ]
+          },
+          "relatedDocuments": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "documentTypeCode": {
+                  "type": "integer",
+                  "description": "The corresponding document type code in the supporting document types referential"
+                },
+                "status": {
+                  "type": "string",
+                  "enum": [
+                    "PENDING_FOR_VALIDATION",
+                    "REFUSED",
+                    "VALIDATED"
+                  ]
+                },
+                "filename": {
+                  "type": "string",
+                  "description": "The name of the document file"
+                },
+                "validityStartingDate": {
+                  "type": "string",
+                  "description": "The date at which the profile acquired this profile",
+                  "format": "date"
+                },
+                "validityEndingDate": {
+                  "type": "string",
+                  "description": "The date at which the profile binding will expire at 00:00AM",
+                  "format": "date"
+                },
+                "isValid": {
+                  "type": "boolean",
+                  "description": "Whether or not the profile is currently valid"
+                }
+              }
+            }
+          },
+          "creationDate": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "closingDate": {
+            "type": "string",
+            "description": "The date at which the demand was closed",
+            "format": "date-time"
+          },
+          "closingMessage": {
+            "type": "string",
+            "description": "The message why the demand was closed"
+          }
+        },
+        "required": [
+          "code",
+          "accountId",
+          "transportNetworkCode",
+          "status",
+          "relatedDocuments",
+          "creationDate",
+          "closingDate"
+        ]
+      }
+order: 1000

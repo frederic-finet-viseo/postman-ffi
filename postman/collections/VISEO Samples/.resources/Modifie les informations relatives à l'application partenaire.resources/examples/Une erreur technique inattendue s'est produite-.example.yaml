@@ -1,0 +1,30 @@
+$kind: http-example
+name: Une erreur technique inattendue s'est produite.
+request:
+  url: "{{baseUrl}}/api/v1/partenaire-mobilite"
+  method: PATCH
+  headers:
+    - key: Content-Type
+      value: application/json
+    - key: X-Api-Key
+      value: <API Key>
+      description: "Added as a part of security scheme: apikey"
+  body:
+    type: json
+    content: |-
+      {
+        "nom": "string",
+        "etat": "ACTIF",
+        "accountEventsWebhookConfiguration": {
+          "methodeHttp": "PATCH",
+          "endpoint": "string",
+          "apiKey": "string"
+        }
+      }
+response:
+  statusCode: 500
+  statusText: Internal Server Error
+  body:
+    type: text
+    content: ""
+order: 3000

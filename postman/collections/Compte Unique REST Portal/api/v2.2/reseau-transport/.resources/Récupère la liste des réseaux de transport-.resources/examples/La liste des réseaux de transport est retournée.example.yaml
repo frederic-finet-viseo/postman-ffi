@@ -1,0 +1,122 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/v2.2/reseau-transport?availableForSale=false&availableForCustomerCare=false"
+  method: GET
+  headers:
+    - key: Accept
+      value: application/json
+    - key: X-Api-Key
+      value: <API Key>
+      description: "Added as a part of security scheme: apikey"
+  queryParams:
+    - key: availableForSale
+      value: "false"
+      description: Allows search filtering on "Reseau Transport" that can be used for sale purposes
+    - key: availableForCustomerCare
+      value: "false"
+      description: Allows search filtering on "Reseau Transport" that can be used for customer care purposes
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      [
+        {
+          "id": "string",
+          "code": "string",
+          "label": "string",
+          "range": "string",
+          "idRMR": "string",
+          "contractPricingProvider": "string",
+          "availableForCustomerCare": true,
+          "availableForSale": false,
+          "saleStatus": 765.9299355548955,
+          "categoryCode": 4516,
+          "categoryShortLabel": "string",
+          "categoryFullLabel": "string",
+          "creationDate": "1992-07-15T12:44:39.268Z",
+          "modificationDate": "2009-04-11T14:59:30.875Z"
+        },
+        {
+          "id": "string",
+          "code": "string",
+          "label": "string",
+          "range": "string",
+          "idRMR": "string",
+          "contractPricingProvider": "string",
+          "availableForCustomerCare": true,
+          "availableForSale": true,
+          "saleStatus": 3351.12269135477,
+          "categoryCode": 5449,
+          "categoryShortLabel": "string",
+          "categoryFullLabel": "string",
+          "creationDate": "2021-11-07T16:37:19.246Z",
+          "modificationDate": "1993-10-14T21:48:35.795Z"
+        }
+      ]
+    $type: |-
+      {
+        "type": "array",
+        "description": "La liste des réseaux de transport.",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "description": "L'identifiant technique du réseau de transport."
+            },
+            "code": {
+              "type": "string",
+              "description": "The \"Reseau Transport\" unique code"
+            },
+            "label": {
+              "type": "string",
+              "description": "Le libellé du réseau de transport."
+            },
+            "range": {
+              "type": "string",
+              "description": "La portée du réseau de transport."
+            },
+            "idRMR": {
+              "type": "string",
+              "description": "L'identifiant technique du réseau RMR."
+            },
+            "contractPricingProvider": {
+              "type": "string"
+            },
+            "availableForCustomerCare": {
+              "type": "boolean"
+            },
+            "availableForSale": {
+              "type": "boolean"
+            },
+            "saleStatus": {
+              "type": "number",
+              "description": "Énumération de 5 valeurs possibles 0, 1, 2, 3, 4"
+            },
+            "categoryCode": {
+              "type": "integer"
+            },
+            "categoryShortLabel": {
+              "type": "string"
+            },
+            "categoryFullLabel": {
+              "type": "string"
+            },
+            "creationDate": {
+              "type": "string",
+              "description": "La date de création du réseau de transport.",
+              "format": "date-time"
+            },
+            "modificationDate": {
+              "type": "string",
+              "description": "La date de la dernière modification du réseau de transport.",
+              "format": "date-time"
+            }
+          }
+        }
+      }
+order: 1000

@@ -1,0 +1,24 @@
+$kind: http-request
+name: Retrieves a single account details - Contient la liaison de comptes
+url: "{{baseUrl}}/api/v2.3/accounts/:accountId"
+method: GET
+headers:
+  Accept: application/json
+pathVariables:
+  - key: accountId
+    value: string
+    description: The account ID
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+examples: ./.resources/Retrieves a single account details - Contient la liaison de comp.resources/examples
+order: 1000

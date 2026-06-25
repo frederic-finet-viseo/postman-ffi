@@ -1,0 +1,46 @@
+$kind: http-request
+name: Créer une demande simple (SAV).
+url: "{{baseUrl}}/api/v1/demande-simple"
+method: POST
+headers:
+  Content-Type: application/json
+  Accept: application/json
+body:
+  type: json
+  content: |-
+    {
+      "categorieDemandeId": "string",
+      "reseauTransportId": "string",
+      "senderEmail": "string",
+      "textualContent": "string"
+    }
+  $type: |-
+    {
+      "type": "object",
+      "properties": {
+        "categorieDemandeId": {
+          "type": "string",
+          "description": "L'identifiant technique de la catégorie de la demande simple à créer."
+        },
+        "reseauTransportId": {
+          "type": "string",
+          "description": "L'identifiant technique du réseau de transport de la demande simple à créer."
+        },
+        "senderEmail": {
+          "type": "string",
+          "description": "L'adresse email de la personne à l'origine de la demande simple."
+        },
+        "textualContent": {
+          "type": "string",
+          "description": "Le texte exprimant la demande simple."
+        }
+      },
+      "required": [
+        "categorieDemandeId",
+        "reseauTransportId",
+        "senderEmail",
+        "textualContent"
+      ]
+    }
+examples: ./.resources/Créer une demande simple (SAV)-.resources/examples
+order: 1000

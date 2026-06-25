@@ -1,0 +1,24 @@
+$kind: http-request
+name: Gets a single account details.
+url: "{{baseUrl}}/api/v1/compte-unique/:compteUniqueId"
+method: GET
+headers:
+  Accept: application/json
+pathVariables:
+  - key: compteUniqueId
+    value: string
+    description: L'identifiant technique du compte unique à récupérer.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+examples: ./.resources/Gets a single account details-.resources/examples
+order: 2000

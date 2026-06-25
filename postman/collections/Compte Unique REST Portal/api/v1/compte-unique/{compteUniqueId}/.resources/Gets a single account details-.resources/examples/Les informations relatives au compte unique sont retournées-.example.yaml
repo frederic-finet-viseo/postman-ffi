@@ -1,0 +1,337 @@
+$kind: http-example
+name: Les informations relatives au compte unique sont retournées.
+request:
+  url: "{{baseUrl}}/api/v1/compte-unique/:compteUniqueId"
+  method: GET
+  headers:
+    - key: Accept
+      value: application/json
+    - key: X-Api-Key
+      value: <API Key>
+      description: "Added as a part of security scheme: apikey"
+  pathVariables:
+    - key: compteUniqueId
+      value: string
+      description: L'identifiant technique du compte unique à récupérer.
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "id": "string",
+        "version": 8145,
+        "type": "PRIVE",
+        "civilite": "MR",
+        "prenom": "Charles",
+        "nom": "De Gaulle",
+        "dateNaissance": "1953-08-14",
+        "telephoneFixe": "+837690793",
+        "telephoneMobile": "+60",
+        "email": "charles.degaulle@gmail.com",
+        "isVerified": false,
+        "isFranceConnected": true,
+        "dateValidationCgu": "1949-09-08T02:40:47.463Z",
+        "adresses": [
+          {
+            "ligne1": "Monsieur Jean Dupont",
+            "ligne2": "Batiment 3, 2ème étage.",
+            "ligne3": "Code Interphone 2022",
+            "ligne4": "3 Rue des Moulins.",
+            "ligne5": "Boite postale 204",
+            "ligne6": "Strasbourg",
+            "ligne8": "string",
+            "ligne7": "France"
+          },
+          {
+            "ligne1": "Monsieur Jean Dupont",
+            "ligne2": "Batiment 3, 2ème étage.",
+            "ligne3": "Code Interphone 2022",
+            "ligne4": "3 Rue des Moulins.",
+            "ligne5": "Boite postale 204",
+            "ligne6": "Strasbourg",
+            "ligne8": "string",
+            "ligne7": "France"
+          }
+        ],
+        "profileBindingProjection": [
+          {
+            "profileLabel": {
+              "frenchTranslation": "string",
+              "englishTranslation": "string"
+            },
+            "profileCode": 9148,
+            "profileType": "COMPLEXE",
+            "demandStatus": "PENDING_FOR_VALIDATION",
+            "validityStartingDate": "1965-10-30",
+            "validityEndingDate": "1982-09-10"
+          },
+          {
+            "profileLabel": {
+              "frenchTranslation": "string",
+              "englishTranslation": "string"
+            },
+            "profileCode": 2923,
+            "profileType": "COMPLEXE_ABT",
+            "demandStatus": "PENDING_FOR_VALIDATION",
+            "validityStartingDate": "2008-06-10",
+            "validityEndingDate": "1947-12-03"
+          }
+        ],
+        "supportingDocumentBindingsProjection": [
+          {
+            "documentTypeCode": 4541,
+            "status": "PENDING_FOR_VALIDATION",
+            "filename": "string",
+            "validityStartingDate": "1993-04-03",
+            "validityEndingDate": "1951-10-09",
+            "isValid": false
+          },
+          {
+            "documentTypeCode": 7857,
+            "status": "REFUSED",
+            "filename": "string",
+            "validityStartingDate": "1969-07-21",
+            "validityEndingDate": "2019-05-30",
+            "isValid": false
+          }
+        ],
+        "dateCreation": "1949-12-19T09:25:29.545Z",
+        "dateModification": "1988-04-08T05:41:08.031Z"
+      }
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "L'identifiant technique du compte unique."
+          },
+          "version": {
+            "type": "integer",
+            "description": "La version du compte unique."
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "PRIVE",
+              "ENTREPRISE"
+            ],
+            "example": "PRIVE",
+            "description": "Le type du compte unique."
+          },
+          "civilite": {
+            "type": "string",
+            "enum": [
+              "MME",
+              "MR",
+              "NON_DEFINI"
+            ],
+            "example": "MR",
+            "description": "La civilite du détenteur du compte unique."
+          },
+          "prenom": {
+            "type": "string",
+            "example": "Charles",
+            "description": "Le prenom du détenteur du compte unique."
+          },
+          "nom": {
+            "type": "string",
+            "example": "De Gaulle",
+            "description": "Le nom du détenteur du compte unique."
+          },
+          "dateNaissance": {
+            "type": "string",
+            "description": "La date de naissance du détenteur du compte unique.",
+            "format": "date"
+          },
+          "telephoneFixe": {
+            "type": "string",
+            "pattern": "^\\+[1-9]\\d{1,14}$",
+            "example": 33692178734,
+            "description": "Le numéro de téléphone fixe du détenteur du compte unique."
+          },
+          "telephoneMobile": {
+            "type": "string",
+            "pattern": "^\\+[1-9]\\d{1,14}$",
+            "example": 33692178734,
+            "description": "Le numéro de téléphone mobile du détenteur du compte unique."
+          },
+          "email": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9_!#$%&'*+/=?`{|}~^.-]+@[a-zA-Z0-9.-]+$",
+            "example": "charles.degaulle@gmail.com",
+            "description": "L'adresse email du détenteur du compte unique."
+          },
+          "isVerified": {
+            "type": "boolean",
+            "description": "Indique si le compte unique a été vérifié ou non."
+          },
+          "isFranceConnected": {
+            "type": "boolean",
+            "description": "Indique si le compte est lié à un compte FranceConnect."
+          },
+          "dateValidationCgu": {
+            "type": "string",
+            "description": "La date de validation des CGU par le détenteur du compte unique en millisecondes.",
+            "format": "date-time"
+          },
+          "adresses": {
+            "type": "array",
+            "description": "La liste des adresses du déteneur du compte unique.",
+            "items": {
+              "type": "object",
+              "properties": {
+                "ligne1": {
+                  "type": "string",
+                  "example": "Monsieur Jean Dupont",
+                  "description": "Identification de la personne."
+                },
+                "ligne2": {
+                  "type": "string",
+                  "example": "Batiment 3, 2ème étage.",
+                  "description": "Complément d'identification de la personne ou informations complémentaires."
+                },
+                "ligne3": {
+                  "type": "string",
+                  "example": "Code Interphone 2022",
+                  "description": "Informations complémentaires relatives à l'emplacement de l'accès au bâtiment depuis l'extérieur."
+                },
+                "ligne4": {
+                  "type": "string",
+                  "example": "3 Rue des Moulins.",
+                  "description": "Numéro, type et nom de la voie."
+                },
+                "ligne5": {
+                  "type": "string",
+                  "example": "Boite postale 204",
+                  "description": "Lieu-dit ou service particulier de distribution."
+                },
+                "ligne6": {
+                  "type": "string",
+                  "example": "Strasbourg",
+                  "description": "Nom de la ville."
+                },
+                "ligne8": {
+                  "type": "string",
+                  "example": 67000,
+                  "description": "Code postal."
+                },
+                "ligne7": {
+                  "type": "string",
+                  "example": "France",
+                  "description": "Nom du pays"
+                }
+              }
+            }
+          },
+          "profileBindingProjection": {
+            "type": "array",
+            "description": "The collection of profiles binded to this account.",
+            "items": {
+              "type": "object",
+              "properties": {
+                "profileLabel": {
+                  "type": "object",
+                  "properties": {
+                    "frenchTranslation": {
+                      "type": "string",
+                      "description": "La traduction francaise de l'item"
+                    },
+                    "englishTranslation": {
+                      "type": "string",
+                      "description": "La traduction anglaise de l'item"
+                    }
+                  }
+                },
+                "profileCode": {
+                  "type": "integer",
+                  "description": "The corresponding profile code in the referential"
+                },
+                "profileType": {
+                  "type": "string",
+                  "enum": [
+                    "SIMPLE",
+                    "COMPLEXE",
+                    "COMPLEXE_ABT",
+                    "IMPLICITE"
+                  ]
+                },
+                "demandStatus": {
+                  "type": "string",
+                  "enum": [
+                    "PENDING_FOR_VALIDATION",
+                    "REFUSED",
+                    "VALIDATED",
+                    "MANUFACTURING_CARD",
+                    "CLOSED"
+                  ]
+                },
+                "validityStartingDate": {
+                  "type": "string",
+                  "description": "The date at which the profile acquired this profile",
+                  "format": "date"
+                },
+                "validityEndingDate": {
+                  "type": "string",
+                  "description": "The date at which the profile binding will expire at 00:00AM",
+                  "format": "date"
+                }
+              }
+            }
+          },
+          "supportingDocumentBindingsProjection": {
+            "type": "array",
+            "description": "The list of supporting documents binded to this account",
+            "items": {
+              "type": "object",
+              "properties": {
+                "documentTypeCode": {
+                  "type": "integer",
+                  "description": "The corresponding document type code in the supporting document types referential"
+                },
+                "status": {
+                  "type": "string",
+                  "enum": [
+                    "PENDING_FOR_VALIDATION",
+                    "REFUSED",
+                    "VALIDATED"
+                  ]
+                },
+                "filename": {
+                  "type": "string",
+                  "description": "The name of the document file"
+                },
+                "validityStartingDate": {
+                  "type": "string",
+                  "description": "The date at which the profile acquired this profile",
+                  "format": "date"
+                },
+                "validityEndingDate": {
+                  "type": "string",
+                  "description": "The date at which the profile binding will expire at 00:00AM",
+                  "format": "date"
+                },
+                "isValid": {
+                  "type": "boolean",
+                  "description": "Whether or not the profile is currently valid"
+                }
+              }
+            }
+          },
+          "dateCreation": {
+            "type": "string",
+            "description": "La date de création du compte unique",
+            "format": "date-time"
+          },
+          "dateModification": {
+            "type": "string",
+            "description": "La date de la dernière modification du compte unique.",
+            "format": "date-time"
+          }
+        }
+      }
+order: 1000

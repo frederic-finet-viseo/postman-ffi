@@ -1,0 +1,8 @@
+$kind: http-request
+name: Récupère les informations relatives à l'application partenaire à l'origine de la requête.
+url: "{{baseUrl}}/api/v1/partenaire-mobilite"
+method: GET
+headers:
+  Accept: application/json
+examples: ./.resources/Récupère les informations relatives à l'application partenair.resources/examples
+order: 1000

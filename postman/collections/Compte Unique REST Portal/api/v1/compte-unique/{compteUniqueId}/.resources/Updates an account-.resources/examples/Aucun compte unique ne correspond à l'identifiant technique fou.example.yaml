@@ -1,0 +1,57 @@
+$kind: http-example
+name: Aucun compte unique ne correspond à l'identifiant technique fourni.
+request:
+  url: "{{baseUrl}}/api/v1/compte-unique/:compteUniqueId"
+  method: PATCH
+  headers:
+    - key: Content-Type
+      value: application/json
+    - key: X-Api-Key
+      value: <API Key>
+      description: "Added as a part of security scheme: apikey"
+  pathVariables:
+    - key: compteUniqueId
+      value: string
+      description: L'identifiant technique du compte unique à récupérer.
+  body:
+    type: json
+    content: |-
+      {
+        "type": "ENTREPRISE",
+        "civilite": "MR",
+        "nom": "Dupont",
+        "prenom": "Jean",
+        "email": "string",
+        "dateNaissance": "2000-04-16",
+        "telephoneFixe": "+458306692",
+        "telephoneMobile": "+85331067536",
+        "adresses": [
+          {
+            "ligne1": "Monsieur Jean Dupont",
+            "ligne2": "Batiment 3, 2ème étage.",
+            "ligne3": "Code Interphone 2022",
+            "ligne4": "3 Rue des Moulins.",
+            "ligne5": "Boite postale 204",
+            "ligne6": "Strasbourg",
+            "ligne8": "string",
+            "ligne7": "France"
+          },
+          {
+            "ligne1": "Monsieur Jean Dupont",
+            "ligne2": "Batiment 3, 2ème étage.",
+            "ligne3": "Code Interphone 2022",
+            "ligne4": "3 Rue des Moulins.",
+            "ligne5": "Boite postale 204",
+            "ligne6": "Strasbourg",
+            "ligne8": "string",
+            "ligne7": "France"
+          }
+        ]
+      }
+response:
+  statusCode: 404
+  statusText: Not Found
+  body:
+    type: text
+    content: ""
+order: 2000

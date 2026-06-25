@@ -1,0 +1,206 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/v2/accounts?pageNumber=1&pageSize=10&sortedBy=EMAIL&sortOrder=ASCENDING&emailContainsFilter=string&emailExactFilter=string&lastnameContainsFilter=string&lastnameExactFilter=string&firstnameContainsFilter=string&firstnameExactFilter=string&birthDateExactFilter=2006-12-28"
+  method: GET
+  headers:
+    - key: Accept
+      value: application/json
+    - key: X-Api-Key
+      value: <API Key>
+      description: "Added as a part of security scheme: apikey"
+  queryParams:
+    pageNumber: "1"
+    pageSize: "10"
+    sortedBy: EMAIL
+    sortOrder: ASCENDING
+    emailContainsFilter: string
+    emailExactFilter: string
+    lastnameContainsFilter: string
+    lastnameExactFilter: string
+    firstnameContainsFilter: string
+    firstnameExactFilter: string
+    birthDateExactFilter: 2006-12-28
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "pageNumber": 5705,
+        "pageSize": 5008,
+        "sortedBy": "string",
+        "sortAscending": false,
+        "totalCount": 1481,
+        "content": [
+          {
+            "id": "string",
+            "title": "MR",
+            "version": 4909,
+            "status": "PENDING_FOR_DIGITALIZING",
+            "firstname": "string",
+            "lastname": "string",
+            "email": "string",
+            "birthDate": "1971-10-07",
+            "homePhoneNumber": "string",
+            "mobilePhoneNumber": "string",
+            "isVerified": false,
+            "isFranceConnection": false,
+            "hasProfilePicture": false,
+            "peeredAccountId": "string",
+            "extraData": {},
+            "addresses": [
+              {
+                "ligne1": "Monsieur Jean Dupont",
+                "ligne2": "Batiment 3, 2ème étage.",
+                "ligne3": "Code Interphone 2022",
+                "ligne4": "3 Rue des Moulins.",
+                "ligne5": "Boite postale 204",
+                "ligne6": "Strasbourg",
+                "ligne8": "string",
+                "ligne7": "France"
+              },
+              {
+                "ligne1": "Monsieur Jean Dupont",
+                "ligne2": "Batiment 3, 2ème étage.",
+                "ligne3": "Code Interphone 2022",
+                "ligne4": "3 Rue des Moulins.",
+                "ligne5": "Boite postale 204",
+                "ligne6": "Strasbourg",
+                "ligne8": "string",
+                "ligne7": "France"
+              }
+            ],
+            "profiles": [
+              {
+                "profileLabel": {
+                  "frenchTranslation": "string",
+                  "englishTranslation": "string"
+                },
+                "profileCode": 9334,
+                "profileType": "IMPLICITE",
+                "demandStatus": "REFUSED",
+                "validityStartingDate": "1983-05-26",
+                "validityEndingDate": "2000-07-10"
+              },
+              {
+                "profileLabel": {
+                  "frenchTranslation": "string",
+                  "englishTranslation": "string"
+                },
+                "profileCode": 9492,
+                "profileType": "SIMPLE",
+                "demandStatus": "MANUFACTURING_CARD",
+                "validityStartingDate": "1957-06-05",
+                "validityEndingDate": "1952-04-12"
+              }
+            ],
+            "documentsBindings": [
+              {
+                "documentTypeCode": 3693,
+                "status": "PENDING_FOR_VALIDATION",
+                "filename": "string",
+                "validityStartingDate": "2007-07-14",
+                "validityEndingDate": "1984-06-16",
+                "isValid": true
+              },
+              {
+                "documentTypeCode": 6706,
+                "status": "PENDING_FOR_VALIDATION",
+                "filename": "string",
+                "validityStartingDate": "1958-06-25",
+                "validityEndingDate": "2020-06-21",
+                "isValid": false
+              }
+            ],
+            "creationDate": "2006-04-25T00:10:40.219Z",
+            "modificationDate": "2016-05-18T03:48:55.574Z"
+          },
+          {
+            "id": "string",
+            "title": "MME",
+            "version": 2745,
+            "status": "NON_DIGITAL",
+            "firstname": "string",
+            "lastname": "string",
+            "email": "string",
+            "birthDate": "1984-09-04",
+            "homePhoneNumber": "string",
+            "mobilePhoneNumber": "string",
+            "isVerified": false,
+            "isFranceConnection": true,
+            "hasProfilePicture": false,
+            "peeredAccountId": "string",
+            "extraData": {},
+            "addresses": [
+              {
+                "ligne1": "Monsieur Jean Dupont",
+                "ligne2": "Batiment 3, 2ème étage.",
+                "ligne3": "Code Interphone 2022",
+                "ligne4": "3 Rue des Moulins.",
+                "ligne5": "Boite postale 204",
+                "ligne6": "Strasbourg",
+                "ligne8": "string",
+                "ligne7": "France"
+              },
+              {
+                "ligne1": "Monsieur Jean Dupont",
+                "ligne2": "Batiment 3, 2ème étage.",
+                "ligne3": "Code Interphone 2022",
+                "ligne4": "3 Rue des Moulins.",
+                "ligne5": "Boite postale 204",
+                "ligne6": "Strasbourg",
+                "ligne8": "string",
+                "ligne7": "France"
+              }
+            ],
+            "profiles": [
+              {
+                "profileLabel": {
+                  "frenchTranslation": "string",
+                  "englishTranslation": "string"
+                },
+                "profileCode": 4139,
+                "profileType": "SIMPLE",
+                "demandStatus": "CLOSED",
+                "validityStartingDate": "1998-02-15",
+                "validityEndingDate": "1967-04-21"
+              },
+              {
+                "profileLabel": {
+                  "frenchTranslation": "string",
+                  "englishTranslation": "string"
+                },
+                "profileCode": 537,
+                "profileType": "COMPLEXE_ABT",
+                "demandStatus": "VALIDATED",
+                "validityStartingDate": "1984-07-12",
+                "validityEndingDate": "2015-07-02"
+              }
+            ],
+            "documentsBindings": [
+              {
+                "documentTypeCode": 1318,
+                "status": "REFUSED",
+                "filename": "string",
+                "validityStartingDate": "1955-06-15",
+                "validityEndingDate": "2022-09-25",
+                "isValid": false
+              },
+              {
+                "documentTypeCode": 3663,
+                "status": "REFUSED",
+                "filename": "string",
+                "validityStartingDate": "2001-09-17",
+                "validityEndingDate": "2025-04-11",
+                "isValid": false
+              }
+            ],
+            "creationDate": "1995-03-01T06:53:31.178Z",
+            "modificationDate": "1956-01-31T20:35:31.169Z"
+          }
+        ]
+      }
+order: 1000

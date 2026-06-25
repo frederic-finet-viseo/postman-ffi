@@ -1,0 +1,55 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/v1/purchases"
+  method: POST
+  headers:
+    - key: Content-Type
+      value: application/json
+    - key: X-Api-Key
+      value: <API Key>
+      description: "Added as a part of security scheme: apikey"
+  body:
+    type: json
+    content: |-
+      {
+        "transactionId": "string",
+        "purchases": [
+          {
+            "transportNetworkContractPricingProvider": 5556,
+            "purchasedItemLabel": "string",
+            "quantity": 1532,
+            "priceBeforeTaxes": 5250,
+            "taxes": 2756,
+            "priceAfterTaxes": 1028
+          },
+          {
+            "transportNetworkContractPricingProvider": 5255,
+            "purchasedItemLabel": "string",
+            "quantity": 4488,
+            "priceBeforeTaxes": 4851,
+            "taxes": 6881,
+            "priceAfterTaxes": 6274
+          }
+        ],
+        "appliedTaxesRecap": [
+          {
+            "appliedTaxesPercentage": 8184,
+            "totalTaxAmount": 2070
+          },
+          {
+            "appliedTaxesPercentage": 7722,
+            "totalTaxAmount": 1182
+          }
+        ],
+        "totalPriceBeforeTaxes": 9895,
+        "totalPriceAfterTaxes": 1330,
+        "purchaserEmail": "string",
+        "uniqueAccountId": "string"
+      }
+response:
+  statusCode: 400
+  statusText: Bad Request
+  body:
+    type: text
+    content: ""
+order: 2000

@@ -1,0 +1,135 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v2.2/accounts"
+method: POST
+headers:
+  Content-Type: application/json
+  Accept: application/json
+  X-Gravitee-Api-Key: "{{X-Gravitee-Api-Key}}"
+body:
+  type: json
+  content: |-
+    {
+      "firstname": "string",
+      "lastname": "string",
+      "birthDate": "1958-06-20",
+      "email": "string",
+      "homePhoneNumber": "string",
+      "mobilePhoneNumber": "string",
+      "addresses": [
+        {
+          "ligne1": "Monsieur Jean Dupont",
+          "ligne2": "Batiment 3, 2ème étage.",
+          "ligne3": "Code Interphone 2022",
+          "ligne4": "3 Rue des Moulins.",
+          "ligne5": "Boite postale 204",
+          "ligne6": "Strasbourg",
+          "ligne8": "string",
+          "ligne7": "France"
+        },
+        {
+          "ligne1": "Monsieur Jean Dupont",
+          "ligne2": "Batiment 3, 2ème étage.",
+          "ligne3": "Code Interphone 2022",
+          "ligne4": "3 Rue des Moulins.",
+          "ligne5": "Boite postale 204",
+          "ligne6": "Strasbourg",
+          "ligne8": "string",
+          "ligne7": "France"
+        }
+      ],
+      "enableUserCreation": false,
+      "peeredAccountId": "string",
+      "extraData": {}
+    }
+  $type: |-
+    {
+      "type": "object",
+      "properties": {
+        "firstname": {
+          "type": "string"
+        },
+        "lastname": {
+          "type": "string"
+        },
+        "email": {
+          "type": "string"
+        },
+        "birthDate": {
+          "type": "string",
+          "format": "date"
+        },
+        "homePhoneNumber": {
+          "type": "string"
+        },
+        "mobilePhoneNumber": {
+          "type": "string"
+        },
+        "addresses": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "ligne1": {
+                "type": "string",
+                "example": "Monsieur Jean Dupont",
+                "description": "Identification de la personne."
+              },
+              "ligne2": {
+                "type": "string",
+                "example": "Batiment 3, 2ème étage.",
+                "description": "Complément d'identification de la personne ou informations complémentaires."
+              },
+              "ligne3": {
+                "type": "string",
+                "example": "Code Interphone 2022",
+                "description": "Informations complémentaires relatives à l'emplacement de l'accès au bâtiment depuis l'extérieur."
+              },
+              "ligne4": {
+                "type": "string",
+                "example": "3 Rue des Moulins.",
+                "description": "Numéro, type et nom de la voie."
+              },
+              "ligne5": {
+                "type": "string",
+                "example": "Boite postale 204",
+                "description": "Lieu-dit ou service particulier de distribution."
+              },
+              "ligne6": {
+                "type": "string",
+                "example": "Strasbourg",
+                "description": "Nom de la ville."
+              },
+              "ligne8": {
+                "type": "string",
+                "example": 67000,
+                "description": "Code postal."
+              },
+              "ligne7": {
+                "type": "string",
+                "example": "France",
+                "description": "Nom du pays"
+              }
+            }
+          }
+        },
+        "enableUserCreation": {
+          "type": "boolean",
+          "description": "Whether or not a mail should be sent to this email to allow a user to be created for this account in keycloak"
+        },
+        "peeredAccountId": {
+          "type": "string",
+          "description": "An optional field where the partner creating the account can store its corresponding account Id."
+        },
+        "extraData": {
+          "type": "object",
+          "description": "A schemaless object that contains data only accessible by the currently authenticated partner"
+        }
+      },
+      "required": [
+        "firstname",
+        "lastname",
+        "birthDate"
+      ]
+    }
+examples: ./.resources/Creates an account - Phone validation version.resources/examples
+order: 1000

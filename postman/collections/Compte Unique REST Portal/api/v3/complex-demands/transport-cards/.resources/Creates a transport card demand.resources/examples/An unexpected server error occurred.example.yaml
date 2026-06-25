@@ -1,0 +1,28 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/v3/complex-demands/transport-cards"
+  method: POST
+  headers:
+    - key: Content-Type
+      value: application/json
+    - key: X-Api-Key
+      value: <API Key>
+      description: "Added as a part of security scheme: apikey"
+  body:
+    type: json
+    content: |-
+      {
+        "accountId": "f2f3bf75-3449-4009-b96c-6a505bb2eea4",
+        "transportNetworkContractPricingProvider": 44,
+        "identityProofDocument": {
+          "filename": "string",
+          "contentAsBase64": "string"
+        }
+      }
+response:
+  statusCode: 500
+  statusText: Internal Server Error
+  body:
+    type: text
+    content: ""
+order: 3000

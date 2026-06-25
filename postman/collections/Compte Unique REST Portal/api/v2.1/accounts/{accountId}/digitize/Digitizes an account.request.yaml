@@ -1,0 +1,23 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v2.1/accounts/:accountId/digitize"
+method: PUT
+headers:
+  Accept: application/json
+pathVariables:
+  - key: accountId
+    value: string
+    description: The account ID
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+examples: ./.resources/Digitizes an account.resources/examples
+order: 1000

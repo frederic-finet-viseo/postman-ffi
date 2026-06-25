@@ -1,0 +1,131 @@
+$kind: http-request
+description: Creates a new purchase record for either a unique account, either an anonymous user
+url: "{{baseUrl}}/api/v1/purchases"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "transactionId": "string",
+      "purchases": [
+        {
+          "transportNetworkContractPricingProvider": 5556,
+          "purchasedItemLabel": "string",
+          "quantity": 1532,
+          "priceBeforeTaxes": 5250,
+          "taxes": 2756,
+          "priceAfterTaxes": 1028
+        },
+        {
+          "transportNetworkContractPricingProvider": 5255,
+          "purchasedItemLabel": "string",
+          "quantity": 4488,
+          "priceBeforeTaxes": 4851,
+          "taxes": 6881,
+          "priceAfterTaxes": 6274
+        }
+      ],
+      "appliedTaxesRecap": [
+        {
+          "appliedTaxesPercentage": 8184,
+          "totalTaxAmount": 2070
+        },
+        {
+          "appliedTaxesPercentage": 7722,
+          "totalTaxAmount": 1182
+        }
+      ],
+      "totalPriceBeforeTaxes": 9895,
+      "totalPriceAfterTaxes": 1330,
+      "purchaserEmail": "string",
+      "uniqueAccountId": "string"
+    }
+  $type: |-
+    {
+      "type": "object",
+      "properties": {
+        "transactionId": {
+          "type": "string",
+          "maxLength": 255,
+          "description": "The identifier of the purchase related transaction, return value of Mobepass \"validOrder\""
+        },
+        "purchaserEmail": {
+          "type": "string",
+          "maxLength": 255,
+          "description": "The email of the anonymous purchaser, required if no uniqueAccountId is provided"
+        },
+        "uniqueAccountId": {
+          "type": "string",
+          "maxLength": 255,
+          "description": "The identifier of the unique account, required if no purchaserEmail is provided"
+        },
+        "purchases": {
+          "type": "array",
+          "description": "The purchased items",
+          "items": {
+            "type": "object",
+            "properties": {
+              "transportNetworkContractPricingProvider": {
+                "type": "integer",
+                "description": "The contractPricingProvider field of a TransportNetwork retrieved from the dedicated TransportNetwork API."
+              },
+              "purchasedItemLabel": {
+                "type": "string",
+                "maxLength": 255,
+                "description": "The label of the purchased item"
+              },
+              "quantity": {
+                "type": "integer",
+                "description": "The item quantity purchased"
+              },
+              "priceBeforeTaxes": {
+                "type": "integer",
+                "description": "The price ( in cents ) before taxes for the purchased item quantity"
+              },
+              "taxes": {
+                "type": "integer",
+                "description": "The amount of taxes paid ( in cents ) for the purchased item quantity"
+              },
+              "priceAfterTaxes": {
+                "type": "integer",
+                "description": "The total amount paid ( in cents ) for the purchased item quantity"
+              }
+            }
+          }
+        },
+        "appliedTaxesRecap": {
+          "type": "array",
+          "description": "An array of tuples containing applied tax percentage and the total amount of taxes paid for this percentage",
+          "items": {
+            "type": "object",
+            "properties": {
+              "appliedTaxesPercentage": {
+                "type": "integer"
+              },
+              "totalTaxAmount": {
+                "type": "integer"
+              }
+            }
+          }
+        },
+        "totalPriceBeforeTaxes": {
+          "type": "integer",
+          "description": "The purchase total price before taxes"
+        },
+        "totalPriceAfterTaxes": {
+          "type": "integer",
+          "description": "The purchase total price after taxes were applied"
+        }
+      },
+      "required": [
+        "transactionId",
+        "purchases",
+        "appliedTaxesRecap",
+        "totalPriceBeforeTaxes",
+        "totalPriceAfterTaxes"
+      ]
+    }
+examples: ./.resources/Creates a new purchase record.resources/examples
+order: 1000

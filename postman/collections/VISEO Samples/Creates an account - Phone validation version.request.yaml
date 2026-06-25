@@ -1,0 +1,37 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v2.2/accounts"
+method: POST
+headers:
+  Content-Type: application/json
+  Accept: application/json
+  X-Gravitee-Api-Key: "{{X-Gravitee-Api-Key}}"
+body:
+  type: json
+  content: |-
+    {
+      "firstname": "Test",
+      "lastname": "Callback2",
+      "birthDate": "2025-01-01",
+      "email": "testcallback2@test.com",
+      "homePhoneNumber": "0123456789",
+      "mobilePhoneNumber": "0606060606",
+      "addresses": [
+        {
+          "ligne1": "Monsieur Test Callback",
+          "ligne2": "Batiment 3, 2ème étage.",
+          "ligne3": "Code Interphone 2022",
+          "ligne4": "3 Rue des Moulins.",
+          "ligne5": "Boite postale 204",
+          "ligne6": "Chatou",
+          "ligne8": "string",
+          "ligne7": "France"
+        }
+      ],
+      "enableUserCreation": false,
+      "peeredAccountId": "string",
+      "extraData": {}
+    }
+auth:
+  type: noauth
+examples: ./.resources/Creates an account - Phone validation version.resources/examples
+order: 4000

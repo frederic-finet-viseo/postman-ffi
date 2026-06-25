@@ -1,0 +1,20 @@
+$kind: http-example
+name: An unexpected error occurred while handling the purchase recovery operation
+request:
+  url: "{{baseUrl}}/api/v2.1/purchases/:accountId"
+  method: GET
+  headers:
+    - key: X-Api-Key
+      value: <API Key>
+      description: "Added as a part of security scheme: apikey"
+  pathVariables:
+    - key: accountId
+      value: string
+      description: The account ID
+response:
+  statusCode: 500
+  statusText: Internal Server Error
+  body:
+    type: text
+    content: ""
+order: 3000

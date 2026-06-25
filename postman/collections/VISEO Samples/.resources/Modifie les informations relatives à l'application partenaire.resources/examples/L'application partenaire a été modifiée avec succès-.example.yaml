@@ -1,0 +1,46 @@
+$kind: http-example
+name: L'application partenaire a été modifiée avec succès.
+request:
+  url: "{{baseUrl}}/api/v1/partenaire-mobilite"
+  method: PATCH
+  headers:
+    - key: Content-Type
+      value: application/json
+    - key: Accept
+      value: application/json
+    - key: X-Api-Key
+      value: <API Key>
+      description: "Added as a part of security scheme: apikey"
+  body:
+    type: json
+    content: |-
+      {
+        "nom": "string",
+        "etat": "ACTIF",
+        "accountEventsWebhookConfiguration": {
+          "methodeHttp": "PATCH",
+          "endpoint": "string",
+          "apiKey": "string"
+        }
+      }
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "id": "string",
+        "nom": "string",
+        "etat": "INACTIF",
+        "dateCreation": "1967-04-05T04:48:25.332Z",
+        "dateModification": "1999-09-15T19:42:50.214Z",
+        "accountEventsWebhookConfiguration": {
+          "methodeHttp": "PUT",
+          "endpoint": "string",
+          "apiKey": "string"
+        }
+      }
+order: 1000

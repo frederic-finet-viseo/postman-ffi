@@ -1,0 +1,140 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/v2.2/accounts"
+  method: POST
+  headers:
+    - key: Content-Type
+      value: application/json
+    - key: Accept
+      value: application/json
+    - key: X-Api-Key
+      value: <API Key>
+      description: "Added as a part of security scheme: apikey"
+  body:
+    type: json
+    content: |-
+      {
+        "firstname": "string",
+        "lastname": "string",
+        "birthDate": "1958-06-20",
+        "email": "string",
+        "homePhoneNumber": "string",
+        "mobilePhoneNumber": "string",
+        "addresses": [
+          {
+            "ligne1": "Monsieur Jean Dupont",
+            "ligne2": "Batiment 3, 2ème étage.",
+            "ligne3": "Code Interphone 2022",
+            "ligne4": "3 Rue des Moulins.",
+            "ligne5": "Boite postale 204",
+            "ligne6": "Strasbourg",
+            "ligne8": "string",
+            "ligne7": "France"
+          },
+          {
+            "ligne1": "Monsieur Jean Dupont",
+            "ligne2": "Batiment 3, 2ème étage.",
+            "ligne3": "Code Interphone 2022",
+            "ligne4": "3 Rue des Moulins.",
+            "ligne5": "Boite postale 204",
+            "ligne6": "Strasbourg",
+            "ligne8": "string",
+            "ligne7": "France"
+          }
+        ],
+        "enableUserCreation": false,
+        "peeredAccountId": "string",
+        "extraData": {}
+      }
+response:
+  statusCode: 201
+  statusText: Created
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "id": "string",
+        "title": "MR",
+        "version": 1048,
+        "status": "DIGITAL",
+        "firstname": "string",
+        "lastname": "string",
+        "email": "string",
+        "birthDate": "1995-04-07",
+        "homePhoneNumber": "string",
+        "mobilePhoneNumber": "string",
+        "isVerified": true,
+        "isFranceConnection": true,
+        "hasProfilePicture": true,
+        "peeredAccountId": "string",
+        "extraData": {},
+        "addresses": [
+          {
+            "ligne1": "Monsieur Jean Dupont",
+            "ligne2": "Batiment 3, 2ème étage.",
+            "ligne3": "Code Interphone 2022",
+            "ligne4": "3 Rue des Moulins.",
+            "ligne5": "Boite postale 204",
+            "ligne6": "Strasbourg",
+            "ligne8": "string",
+            "ligne7": "France"
+          },
+          {
+            "ligne1": "Monsieur Jean Dupont",
+            "ligne2": "Batiment 3, 2ème étage.",
+            "ligne3": "Code Interphone 2022",
+            "ligne4": "3 Rue des Moulins.",
+            "ligne5": "Boite postale 204",
+            "ligne6": "Strasbourg",
+            "ligne8": "string",
+            "ligne7": "France"
+          }
+        ],
+        "profiles": [
+          {
+            "profileLabel": {
+              "frenchTranslation": "string",
+              "englishTranslation": "string"
+            },
+            "profileCode": 9150,
+            "profileType": "SIMPLE",
+            "demandStatus": "MANUFACTURING_CARD",
+            "validityStartingDate": "1984-02-10",
+            "validityEndingDate": "1987-10-09"
+          },
+          {
+            "profileLabel": {
+              "frenchTranslation": "string",
+              "englishTranslation": "string"
+            },
+            "profileCode": 8713,
+            "profileType": "COMPLEXE",
+            "demandStatus": "MANUFACTURING_CARD",
+            "validityStartingDate": "1948-02-23",
+            "validityEndingDate": "1960-08-15"
+          }
+        ],
+        "documentsBindings": [
+          {
+            "documentTypeCode": 2063,
+            "status": "PENDING_FOR_VALIDATION",
+            "filename": "string",
+            "validityStartingDate": "1951-10-02",
+            "validityEndingDate": "1974-07-15",
+            "isValid": true
+          },
+          {
+            "documentTypeCode": 781,
+            "status": "VALIDATED",
+            "filename": "string",
+            "validityStartingDate": "1991-05-18",
+            "validityEndingDate": "1966-08-22",
+            "isValid": false
+          }
+        ],
+        "creationDate": "2001-02-17T15:48:25.800Z",
+        "modificationDate": "1953-01-24T09:45:46.665Z"
+      }
+order: 1000

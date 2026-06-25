@@ -1,0 +1,20 @@
+$kind: http-example
+name: Un applicatif nécessaire à la réalisation de l'opération est momentanément indisponible.
+request:
+  url: "{{baseUrl}}/api/v1/compte-unique/:compteUniqueId/send-verification-email"
+  method: POST
+  headers:
+    - key: X-Api-Key
+      value: <API Key>
+      description: "Added as a part of security scheme: apikey"
+  pathVariables:
+    - key: compteUniqueId
+      value: string
+      description: L'identifiant technique du compte unique.
+response:
+  statusCode: 502
+  statusText: Bad Gateway
+  body:
+    type: text
+    content: ""
+order: 3000

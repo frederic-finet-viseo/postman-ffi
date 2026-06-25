@@ -1,0 +1,8 @@
+$kind: http-request
+name: Récupère la liste des catégories possibles pour une demande simple.
+url: "{{baseUrl}}/api/v1/categorie-demande"
+method: GET
+headers:
+  Accept: application/json
+examples: ./.resources/Récupère la liste des catégories possibles pour une demande s.resources/examples
+order: 1000

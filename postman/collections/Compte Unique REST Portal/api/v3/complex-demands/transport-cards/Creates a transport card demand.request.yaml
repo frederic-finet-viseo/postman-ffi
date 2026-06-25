@@ -1,0 +1,53 @@
+$kind: http-request
+description: Creates a demands on behalf on an account that wishes to order a transport card
+url: "{{baseUrl}}/api/v3/complex-demands/transport-cards"
+method: POST
+headers:
+  Content-Type: application/json
+  Accept: application/json
+body:
+  type: json
+  content: |-
+    {
+      "accountId": "f2f3bf75-3449-4009-b96c-6a505bb2eea4",
+      "transportNetworkContractPricingProvider": 44,
+      "identityProofDocument": {
+        "filename": "string",
+        "contentAsBase64": "string"
+      }
+    }
+  $type: |-
+    {
+      "type": "object",
+      "properties": {
+        "accountId": {
+          "type": "string",
+          "example": "f2f3bf75-3449-4009-b96c-6a505bb2eea4",
+          "description": "The account id on behalf of which the complex demand should be created"
+        },
+        "transportNetworkContractPricingProvider": {
+          "type": "integer",
+          "example": 44,
+          "description": "The transport network contract pricing provider code related to the transport card complex demand to create, may be retrieved from the dedicated referential"
+        },
+        "identityProofDocument": {
+          "type": "object",
+          "description": "The traveler identity proof document as base64 data. Non required if the account is FranceConnected or has a valid identity proof document attached to its account",
+          "properties": {
+            "filename": {
+              "type": "string"
+            },
+            "contentAsBase64": {
+              "type": "string",
+              "format": "base64"
+            }
+          }
+        }
+      },
+      "required": [
+        "accountId",
+        "transportNetworkContractPricingProvider"
+      ]
+    }
+examples: ./.resources/Creates a transport card demand.resources/examples
+order: 2000

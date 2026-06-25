@@ -1,0 +1,147 @@
+$kind: http-request
+name: Creates a profile binding demand.
+description: Creates a profile binding demand that should result in a profile being attached to the related account.
+url: "{{baseUrl}}/api/v3/complex-demands/profiles"
+method: POST
+headers:
+  Content-Type: application/json
+  Accept: application/json
+body:
+  type: json
+  content: |-
+    {
+      "profileCode": 12,
+      "accountId": "f592ca83-a82c-4565-a440-c5dda2687aa2",
+      "providedDocumentFiles": [
+        {
+          "documentTypeCode": 8395,
+          "file": {
+            "filename": "string",
+            "contentAsBase64": "string"
+          }
+        },
+        {
+          "documentTypeCode": 5614,
+          "file": {
+            "filename": "string",
+            "contentAsBase64": "string"
+          }
+        }
+      ],
+      "manuallyValidatedDocuments": [
+        {
+          "documentTypeCode": 2805,
+          "startingValidationDate": "1968-08-27",
+          "endingValidationDate": "2016-12-26"
+        },
+        {
+          "documentTypeCode": 2893,
+          "startingValidationDate": "1993-03-27",
+          "endingValidationDate": "1962-08-19"
+        }
+      ],
+      "existingAccountDocuments": [
+        {
+          "documentTypeCode": 3022
+        },
+        {
+          "documentTypeCode": 8863
+        }
+      ],
+      "validityEndingDate": "2010-12-25",
+      "validityStartingDate": "1947-04-29"
+    }
+  $type: |-
+    {
+      "type": "object",
+      "properties": {
+        "profileCode": {
+          "type": "integer",
+          "example": 12,
+          "description": "The requested profile code"
+        },
+        "accountId": {
+          "type": "string",
+          "example": "f592ca83-a82c-4565-a440-c5dda2687aa2",
+          "description": "The account Id for which the profile is requested"
+        },
+        "validityEndingDate": {
+          "type": "string",
+          "description": "The validity ending date for the profile, is required if the profile has a validity condition over a validity period",
+          "format": "date"
+        },
+        "validityStartingDate": {
+          "type": "string",
+          "description": "The validity starting date for the profile, is required if the profile has a validity condition over a validity period",
+          "format": "date"
+        },
+        "providedDocumentFiles": {
+          "type": "array",
+          "minLength": 0,
+          "items": {
+            "type": "object",
+            "properties": {
+              "documentTypeCode": {
+                "type": "integer"
+              },
+              "file": {
+                "type": "object",
+                "description": "The traveler identity proof document as base64 data. Non required if the account is FranceConnected or has a valid identity proof document attached to its account",
+                "properties": {
+                  "filename": {
+                    "type": "string"
+                  },
+                  "contentAsBase64": {
+                    "type": "string",
+                    "format": "base64"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "manuallyValidatedDocuments": {
+          "type": "array",
+          "minLength": 0,
+          "items": {
+            "type": "object",
+            "properties": {
+              "documentTypeCode": {
+                "type": "integer"
+              },
+              "startingValidationDate": {
+                "type": "string",
+                "description": "inclusive",
+                "format": "date"
+              },
+              "endingValidationDate": {
+                "type": "string",
+                "description": "inclusive",
+                "format": "date"
+              }
+            }
+          }
+        },
+        "existingAccountDocuments": {
+          "type": "array",
+          "minLength": 0,
+          "items": {
+            "type": "object",
+            "properties": {
+              "documentTypeCode": {
+                "type": "integer"
+              }
+            }
+          }
+        }
+      },
+      "required": [
+        "profileCode",
+        "accountId",
+        "providedDocumentFiles",
+        "manuallyValidatedDocuments",
+        "existingAccountDocuments"
+      ]
+    }
+examples: ./.resources/Creates a profile binding demand-.resources/examples
+order: 1000

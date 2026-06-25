@@ -1,0 +1,23 @@
+$kind: http-request
+name: Retrieves the profile for a given account - Contient la gestion d'erreur sur la récupération d'image
+url: "{{baseUrl}}/api/v2.1/accounts/:accountId/profile-picture"
+method: GET
+headers:
+  Accept: application/octet-stream
+pathVariables:
+  - key: accountId
+    value: string
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+examples: ./.resources/Retrieves the profile for a given account - Contient la gestion.resources/examples
+order: 1000

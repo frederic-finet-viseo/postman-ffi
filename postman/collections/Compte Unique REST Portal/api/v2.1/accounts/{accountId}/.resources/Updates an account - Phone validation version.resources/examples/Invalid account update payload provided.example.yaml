@@ -1,0 +1,56 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/v2.1/accounts/:accountId"
+  method: PATCH
+  headers:
+    - key: Content-Type
+      value: application/json
+    - key: X-Api-Key
+      value: <API Key>
+      description: "Added as a part of security scheme: apikey"
+  pathVariables:
+    - key: accountId
+      value: string
+      description: The account ID
+  body:
+    type: json
+    content: |-
+      {
+        "firstname": "string",
+        "lastname": "string",
+        "email": "string",
+        "birthDate": "1997-12-07",
+        "homePhoneNumber": "string",
+        "mobilePhoneNumber": "string",
+        "addresses": [
+          {
+            "ligne1": "Monsieur Jean Dupont",
+            "ligne2": "Batiment 3, 2ème étage.",
+            "ligne3": "Code Interphone 2022",
+            "ligne4": "3 Rue des Moulins.",
+            "ligne5": "Boite postale 204",
+            "ligne6": "Strasbourg",
+            "ligne8": "string",
+            "ligne7": "France"
+          },
+          {
+            "ligne1": "Monsieur Jean Dupont",
+            "ligne2": "Batiment 3, 2ème étage.",
+            "ligne3": "Code Interphone 2022",
+            "ligne4": "3 Rue des Moulins.",
+            "ligne5": "Boite postale 204",
+            "ligne6": "Strasbourg",
+            "ligne8": "string",
+            "ligne7": "France"
+          }
+        ],
+        "peeredAccountId": "string",
+        "extraData": {}
+      }
+response:
+  statusCode: 400
+  statusText: Bad Request
+  body:
+    type: text
+    content: ""
+order: 2000

@@ -1,0 +1,14 @@
+$kind: collection
+description: Unique Account Rest Portal that exposes account manipulation endpoints
+variables:
+  baseUrl: /
+  apiKey: ""
+  X-Gravitee-Api-Key: ""
+auth:
+  - id: 7b2cc274-3623-4b5a-8fe1-6f4a9675904a
+    type: apikey
+    name: apikey auth
+    credentials:
+      value: "{{x-api-key}}"
+      key: X-Api-Key
+      in: header

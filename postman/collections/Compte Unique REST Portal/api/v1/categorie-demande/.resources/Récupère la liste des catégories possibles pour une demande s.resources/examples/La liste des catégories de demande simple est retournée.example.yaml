@@ -1,0 +1,67 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/v1/categorie-demande"
+  method: GET
+  headers:
+    - key: Accept
+      value: application/json
+    - key: X-Api-Key
+      value: <API Key>
+      description: "Added as a part of security scheme: apikey"
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      [
+        {
+          "id": "string",
+          "label": "string",
+          "associatedEmailAddress": "string",
+          "creationDate": "1954-10-01T17:24:13.693Z",
+          "modificationDate": "1965-04-21T20:44:58.414Z"
+        },
+        {
+          "id": "string",
+          "label": "string",
+          "associatedEmailAddress": "string",
+          "creationDate": "2001-12-05T23:21:25.732Z",
+          "modificationDate": "2026-03-06T03:47:30.282Z"
+        }
+      ]
+    $type: |-
+      {
+        "type": "array",
+        "description": "La liste des catégorie de demande simple.",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "description": "L'identifiant technique de la catégorie de demande simple."
+            },
+            "label": {
+              "type": "string",
+              "description": "Le label de la catégorie de demande simple."
+            },
+            "associatedEmailAddress": {
+              "type": "string",
+              "description": "L'adresse email vers laquelle les demandes simples de cette catégorie sont redirigées"
+            },
+            "creationDate": {
+              "type": "string",
+              "description": "La date de création de la catégorie de demande simple.",
+              "format": "date-time"
+            },
+            "modificationDate": {
+              "type": "string",
+              "description": "La date de la dernière modification de la catégorie de la demande simple.",
+              "format": "date-time"
+            }
+          }
+        }
+      }
+order: 1000

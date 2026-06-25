@@ -1,0 +1,34 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v2.3/accounts/link"
+method: PUT
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "masterAccountPublicId": "string",
+      "slaveAccountPublicId": "string",
+      "delete": false
+    }
+  $type: |-
+    {
+      "type": "object",
+      "properties": {
+        "slaveAccountPublicId": {
+          "type": "string"
+        },
+        "masterAccountPublicId": {
+          "type": "string"
+        },
+        "delete": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "masterAccountPublicId",
+        "slaveAccountPublicId"
+      ]
+    }
+examples: ./.resources/Link or Unlink accounts.resources/examples
+order: 1000

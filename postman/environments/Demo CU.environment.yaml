@@ -1,0 +1,18 @@
+owner: "36724724"
+team: "6323767"
+lastUpdatedBy: "36724724"
+lastRevision: 1782390352000
+name: Demo CU
+color: null
+values:
+  - key: X-Gravitee-Api-Key
+    value: ""
+    enabled: true
+  - key: x-api-key
+    value: ""
+    enabled: true
+  - key: baseUrl
+    value: ""
+    enabled: true
+createdAt: 2026-06-25T12:23:40.000Z
+updatedAt: 2026-06-25T12:25:52.000Z

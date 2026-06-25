@@ -1,0 +1,22 @@
+$kind: http-request
+name: Sends a verification email for an account.
+url: "{{baseUrl}}/api/v1/compte-unique/:compteUniqueId/send-verification-email"
+method: POST
+pathVariables:
+  - key: compteUniqueId
+    value: string
+    description: L'identifiant technique du compte unique.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+examples: ./.resources/Sends a verification email for an account-.resources/examples
+order: 1000

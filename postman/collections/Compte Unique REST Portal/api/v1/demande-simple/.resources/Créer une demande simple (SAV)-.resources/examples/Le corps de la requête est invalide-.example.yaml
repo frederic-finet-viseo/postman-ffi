@@ -1,0 +1,27 @@
+$kind: http-example
+name: Le corps de la requête est invalide.
+request:
+  url: "{{baseUrl}}/api/v1/demande-simple"
+  method: POST
+  headers:
+    - key: Content-Type
+      value: application/json
+    - key: X-Api-Key
+      value: <API Key>
+      description: "Added as a part of security scheme: apikey"
+  body:
+    type: json
+    content: |-
+      {
+        "categorieDemandeId": "string",
+        "reseauTransportId": "string",
+        "senderEmail": "string",
+        "textualContent": "string"
+      }
+response:
+  statusCode: 400
+  statusText: Bad Request
+  body:
+    type: text
+    content: ""
+order: 2000

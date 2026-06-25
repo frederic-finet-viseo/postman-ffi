@@ -1,0 +1,62 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/v3/complex-demands/profiles"
+  method: POST
+  headers:
+    - key: Content-Type
+      value: application/json
+    - key: X-Api-Key
+      value: <API Key>
+      description: "Added as a part of security scheme: apikey"
+  body:
+    type: json
+    content: |-
+      {
+        "profileCode": 12,
+        "accountId": "f592ca83-a82c-4565-a440-c5dda2687aa2",
+        "providedDocumentFiles": [
+          {
+            "documentTypeCode": 8395,
+            "file": {
+              "filename": "string",
+              "contentAsBase64": "string"
+            }
+          },
+          {
+            "documentTypeCode": 5614,
+            "file": {
+              "filename": "string",
+              "contentAsBase64": "string"
+            }
+          }
+        ],
+        "manuallyValidatedDocuments": [
+          {
+            "documentTypeCode": 2805,
+            "startingValidationDate": "1968-08-27",
+            "endingValidationDate": "2016-12-26"
+          },
+          {
+            "documentTypeCode": 2893,
+            "startingValidationDate": "1993-03-27",
+            "endingValidationDate": "1962-08-19"
+          }
+        ],
+        "existingAccountDocuments": [
+          {
+            "documentTypeCode": 3022
+          },
+          {
+            "documentTypeCode": 8863
+          }
+        ],
+        "validityEndingDate": "2010-12-25",
+        "validityStartingDate": "1947-04-29"
+      }
+response:
+  statusCode: 500
+  statusText: Internal Server Error
+  body:
+    type: text
+    content: ""
+order: 4000

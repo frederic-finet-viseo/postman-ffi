@@ -1,0 +1,32 @@
+$kind: http-request
+name: Saves a profile picture for an account - Version identique à la V2
+url: "{{baseUrl}}/api/v2.1/accounts/:accountId/profile-picture"
+method: POST
+headers:
+  Content-Type: multipart/form-data
+pathVariables:
+  - key: accountId
+    value: string
+    description: The account Id.
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+body:
+  type: formdata
+  content:
+    - type: file
+      key: documentContent
+      src: ""
+      contentType: image/*
+      description: The profile picture file
+examples: ./.resources/Saves a profile picture for an account - Version identique à la.resources/examples
+order: 2000

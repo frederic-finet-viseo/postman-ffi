@@ -1,0 +1,17 @@
+$kind: http-request
+name: Récupère la liste des réseaux de transport.
+url: "{{baseUrl}}/api/v2.2/reseau-transport?availableForSale=false&availableForCustomerCare=false"
+method: GET
+headers:
+  Accept: application/json
+queryParams:
+  - key: availableForSale
+    value: "false"
+    description: Allows search filtering on "Reseau Transport" that can be used for sale purposes
+    $type: boolean
+  - key: availableForCustomerCare
+    value: "false"
+    description: Allows search filtering on "Reseau Transport" that can be used for customer care purposes
+    $type: boolean
+examples: ./.resources/Récupère la liste des réseaux de transport-.resources/examples
+order: 1000

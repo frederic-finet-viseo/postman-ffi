@@ -1,0 +1,23 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v2.1/purchases/:accountId"
+method: GET
+headers:
+  Accept: application/json
+pathVariables:
+  - key: accountId
+    value: string
+    description: The account ID
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+examples: ./.resources/Get a purchase record pdf.resources/examples
+order: 1000

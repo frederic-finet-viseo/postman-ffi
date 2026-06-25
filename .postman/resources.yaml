@@ -1,0 +1,8 @@
+workspace:
+  id: 4f1fa96e-9e82-45f0-a660-1a05bf9ccbb5
+cloudResources:
+  collections:
+    ../postman/collections/Compte Unique REST Portal: 36724724-1d7925fd-1f43-40d3-b903-aad78b79c615
+    ../postman/collections/VISEO Samples: 36724724-6c301469-30da-4085-a5d3-15be00e9ea4e
+  environments:
+    ../postman/environments/Demo CU.environment.yaml: 36724724-772be8b8-bb50-43d7-a14b-77b8ef3eef53
